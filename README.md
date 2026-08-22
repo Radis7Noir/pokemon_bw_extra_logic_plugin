@@ -103,16 +103,18 @@ Example:
 ```
   plugin_options:
     extra_logic:
-      add_rock_smash: true
-      add_rock_smash_musharna: true
+      randomize_starting_town: true
+      starting_town_blacklist: []  # list in README
       add_ss_ticket: true
       add_pass: true
-      extra_cut_trees: true
-      extra_cut_trees_kyurem: true
-      move_strength_boulders: true
-      move_strength_boulders_vi_road: true
       hm_with_badges: true
-      dark_areas: ["Wellspring Cave B1F", "Mistralton Cave", "Challengers Cave"]
+      add_rock_smash: true
+      add_rock_smash_musharna: true  # requires add_rock_smash
+      extra_cut_trees: true
+      extra_cut_trees_kyurem: true   # requires extra_cut_trees
+      move_strength_boulders: true
+      move_strength_boulders_vi_road: true   # requires move_strength_boulders
+      dark_areas: ["Wellspring Cave B1F", "Mistralton Cave", "Challengers Cave"]  # supports "_All" and "_Random", see README
 ```
 - Set the options to true or false as seen fit and generate the seed as usual
   - When running the .apwhite/.apblack patch, the produced .nds file should include the features that have been activated.
