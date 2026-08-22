@@ -47,7 +47,7 @@ class Plugin(PluginProtocol):
 
     name = "Pokemon BW Extra Logic Plugin"
     domain = "extra_logic"
-    version = "1.9.0"
+    version = "1.10.0"
     author = "RadisNoir"
 
     # This is called during the patching process, after the main apworld did all its standard modifications to the rom.
@@ -571,6 +571,11 @@ class Plugin(PluginProtocol):
             "Driftveil Drawbridge to Route 5",
             lambda state: state.has("Tidal Bell", self.world.player)
         )
+        self.world.regions["Route 5"].connect(
+            self.world.regions["Nimbasa City"],
+            "Route 5 to Nimbasa City",
+            lambda state: True
+        )
         self.world.regions["Route 16"].connect(
             self.world.regions["Nimbasa City"],
             "Route 16 to Nimbasa City",
@@ -940,7 +945,11 @@ class Plugin(PluginProtocol):
 
     # This is called after generating the item pool of a world, but before placing all locked items (e.g. gym badges in gym rewards)
     def create_items_main_only(self, item_pool: list["PokemonBWItem"]):
+        from BaseClasses import LocationProgressType
         if DEV: return
+
+
+        starting_town = self.slot_data.get("starting_town", DEFAULT_STARTING_TOWN)
 
         if self.get_option("add_rock_smash", False):
             for item in item_pool:
@@ -954,6 +963,20 @@ class Plugin(PluginProtocol):
         # Add Pass
         if self.get_option("add_pass", False):
             item_pool.append(self.new_item("Maglev Pass", ItemClassification.progression))
+
+        # Force the Quake Badge or the Jet Badge as Skyla's reward when shuffle_badge: shuffle and starting_town: Mistralton City
+        if self.world.options.shuffle_badges.current_key == "shuffle" and "Mistralton City" in starting_town:
+            forced_badge = "Jet Badge" if self.random.random() < 0.5 else "Quake Badge"
+            skyla_badge = self.world.get_location("Mistralton Gym - Badge reward")
+            skyla_badge.progress_type = LocationProgressType.EXCLUDED  # Exclude the location first so that it doesn't get filled
+            for i in range(len(item_pool)):
+                item = item_pool[i]
+                if item.name == forced_badge:
+                    skyla_badge.place_locked_item(item)
+                    item_pool.pop(i)  # Removes the item from the pool
+                    self.world.to_be_filled_locations -= 1  # We excluded a location and and removed an item so we need to balance it
+                    break  # Break the current for-loop, else all items of that name get placed into the same location
+
 
 # Just run this python script and it will pack this plugin into an apworld file for you.
 # Note that any file or folder that contains "_temp" in its name will be ignored and the archipelago.json that's

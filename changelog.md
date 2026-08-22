@@ -2,6 +2,11 @@
 
 Changelog
 
+## v10
+* Fixed a missing connection between Route 5 and Nimbasa City
+* Fixed a generation error when Mistralton City is selected as starting town and `shuffle_badges: shuffle`
+  * Skyla will now always give the Jet Badge or the Quake Badge if `starting_town = "Mistralton City"` and `shuffle_badges: shuffle`
+
 ## v9
 * Fixed Landorus appearing without Tornadus and Thundurus in the party
 * Imported the updated field move patches from the QoL plugin
