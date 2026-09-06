@@ -47,7 +47,7 @@ class Plugin(PluginProtocol):
 
     name = "Pokemon BW Extra Logic Plugin"
     domain = "extra_logic"
-    version = "1.10.0"
+    version = "1.11.0"
     author = "RadisNoir"
 
     # This is called during the patching process, after the main apworld did all its standard modifications to the rom.
@@ -439,7 +439,7 @@ class Plugin(PluginProtocol):
     def create_regions(self, catchable_species_data: dict[str, "SpeciesData"]):
         from worlds.pokemon_bw.data.pokemon.movesets import table as moveset_table
         from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength, can_use_surf_or_strength,
-                                                            dark_cave, challengers_cave, can_beat_ghetsis, moor_of_icirrus)
+                                                            dark_cave, challengers_cave, can_beat_ghetsis, moor_of_icirrus, can_cut_dreamyard_tree)
         if DEV: return
 
         # We edit the "Starting the game" connection with the set starting_town here
@@ -807,7 +807,7 @@ class Plugin(PluginProtocol):
             self.world.get_location("Striaton Gym - Badge reward").access_rule = lambda state: dark_cave(state, self.world)
             self.world.get_location("Striaton Gym - TM reward").access_rule = lambda state: dark_cave(state, self.world)
             self.world.get_location("Striaton City - TM from Fennel").access_rule = lambda state: dark_cave(state, self.world)
-            self.world.get_location("Striaton City - Item from Amanita").access_rule = lambda state: dark_cave(state, self.world)
+            self.world.get_location("Striaton City - Item from Amanita").access_rule = lambda state: can_cut_dreamyard_tree(state, self.world) and dark_cave(state, self.world)
 
         if "Nacrene Gym" in self.world.dark_areas:
             self.world.get_location("Nacrene Gym - Gym guide item").access_rule = lambda state: dark_cave(state, self.world)

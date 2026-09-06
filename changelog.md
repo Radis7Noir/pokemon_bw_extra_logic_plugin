@@ -2,6 +2,9 @@
 
 Changelog
 
+## v11
+* Fixed a missing rule for the `Item from Amanita` location when Striaton Gym is dark
+
 ## v10
 * Fixed a missing connection between Route 5 and Nimbasa City
 * Fixed a generation error when Mistralton City is selected as starting town and `shuffle_badges: shuffle`
