@@ -118,3 +118,10 @@ Example:
 ```
 - Set the options to true or false as seen fit and generate the seed as usual
   - When running the .apwhite/.apblack patch, the produced .nds file should include the features that have been activated.
+
+## AI Usage Disclosure
+This project does not contain AI generated art or assets. Claude (an LLM) was used at the start of the project to:
+ - Explain code
+ - Debug code
+ - Fix code
+This should not represent more than 5% of the work done for the entire project and it is no longer used since v2.0.0. Very few fixes are still in the code. Everything was reviewed and tested.
