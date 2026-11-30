@@ -53,7 +53,7 @@ def stage_init(cls):
     def randomized_dark_area_giant_chasm(state: CollectionState, world: "PokemonBWWorld") -> bool:
         return dark_cave(state, world) or "Chargestone Cave" not in world.dark_areas
 
-    for connection in region_connections-connections:
+    for connection in region_connections.connections:
         if connection.region_1 == "Striaton City Near Gym" and connection.region_2 == "Striaton Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
@@ -103,7 +103,7 @@ def stage_init(cls):
             ))
 
 
-    for connection in region_connections-connections:
+    for connection in region_connections.connections:
         if connection.region_1 == "Dreamyard North East" and connection.region_2 == "Dreamyard Basement":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
@@ -121,7 +121,7 @@ def stage_init(cls):
             ))
 
 
-    for connection in region_connections-connections:
+    for connection in region_connections.connections:
         if connection.region_1 == "Route 3 North" and connection.region_2 == "Wellspring Cave Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
@@ -134,7 +134,7 @@ def stage_init(cls):
             ))
 
 
-    for connection in region_connections-connections:
+    for connection in region_connections.connections:
         if connection.region_1 == "Wellspring Cave B1F Entrance" and connection.region_2 == "Wellspring Cave B1F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
@@ -142,7 +142,7 @@ def stage_init(cls):
             ))
 
 
-    for connection in region_connections-connections:
+    for connection in region_connections.connections:
         if connection.region_1 == "Pinwheel Forest Outside" and connection.region_2 == "Pinwheel Forest South":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
@@ -160,7 +160,7 @@ def stage_init(cls):
             ))
 
 
-    for connection in region_connections-connections:
+    for connection in region_connections.connections:
         if connection.region_1 == "Desert Resort" and connection.region_2 == "Relic Castle Towerside 1F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(

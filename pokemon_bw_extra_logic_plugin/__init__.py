@@ -31,7 +31,7 @@ class Plugin(PluginProtocol):
     def stage_init(cls):
         from worlds.pokemon_bw.data import RegionData, RegionConnectionData, StaticEncounterData
         from worlds.pokemon_bw.data.locations import regions, region_connections
-        from worlds.pokemon_bw.data.locations.ingame_items import overworld_items
+        from worlds.pokemon_bw.data.locations.ingame_items import other
         from worlds.pokemon_bw.data.locations.encounters import static
         from worlds.pokemon_bw.data.locations.story_events import table as story_events_table
         from worlds.pokemon_bw.data.trainers.data import table as trainer_table
@@ -42,7 +42,7 @@ class Plugin(PluginProtocol):
         from .utils import BADGES, GYMS, TOWN_LIST, ALL_DARK_AREAS
 
         # Always On
-        overworld_items.table["Nuvema Town - Item #2 from Mom"] = overworld_items.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
+        other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
 
 
         # HM rules
@@ -142,6 +142,8 @@ class Plugin(PluginProtocol):
             fixed=True
         ))
 
+        def has_liberty_pass_and_ss_ticket(state: CollectionState, world: "PokemonBWWorld") -> bool:
+                return state.has("Liberty Pass", world.player) and state.has("S.S. Ticket", world.player)
         region_connections.connections.append(RegionConnectionData(
             "Liberty Garden", "P2 Laboratory Outside", "Virtual", (), "Sailing with Liberty Pass",
             rule=has_liberty_pass,
@@ -383,7 +385,7 @@ class Plugin(PluginProtocol):
             return True
 
         if route_13_rocks_enabled:
-            for connection in region_connections-connections:
+            for connection in region_connections.connections:
                 if connection.region_1 == "Route 13 South" and connection.region_2 == "Undella Town Gate":
                     region_connections.connections.remove(connection)
                     region_connections.connections.append(connection._replace(
@@ -447,7 +449,7 @@ class Plugin(PluginProtocol):
 
 
     def generate_early(self):
-        from worlds.pokemon_bw.data.pokemon.movesets import table as moveset_table
+        from worlds.pokemon_bw.data.pokemon.movesets_tm_hm import table as moveset_table
         from .utils import TOWN_LIST, DEFAULT_STARTING_TOWN, ALL_DARK_AREAS, DEFAULT_DARK_AREAS
 
         # HMs
@@ -483,7 +485,7 @@ class Plugin(PluginProtocol):
         self.slot_data["requirement_counts"] = requirement_counts
         self.world.cynthia_gyms = requirement_counts.get("Cynthia Gyms", 0) if "Gyms" in cynthia_requirement else 0
         self.world.cynthia_badges = requirement_counts.get("Cynthia Badges", 0) if "Badges" in cynthia_requirement else 0
-
+        self.world.cynthia_requirement = cynthia_requirement
 
         # Dark Areas
         dark_areas_list: list[str] = self.get_option("dark_areas", DEFAULT_DARK_AREAS, list, support_weighting=False).copy()
@@ -721,7 +723,15 @@ class Plugin(PluginProtocol):
 
 
         # Rock Smash Encounters
-        if self.get_option("add_cave_connection", False) or "rocks" in self.get_option("route_13_roadblocks", "wingulls") or self.get_option("dreamyard_basement_rocks", False):
+        loaded_file = pkgutil.get_data(__name__, f"files/a057/giant_chasm/873")
+        narc_file = self.get_from_narc("a/0/5/7", 873)
+        self.otpp_patch_array(narc_file, loaded_file)
+
+        cave_connection = self.get_option("add_cave_connection", False)
+        dreamyard_rocks = self.get_option("dreamyard_basement_rocks", False)
+        route_13_rocks = "rocks" in self.get_option("route_13_roadblocks", "wingulls")
+
+        if cave_connection or dreamyard_rocks or route_13_rocks:
             patch_data: dict[str, ...] = orjson.loads(self.patch_instance.files.get("extra_logic.json", b'{}'))
             script_bytes_873 = self.get_from_narc("a/0/5/7", 873)
             script_file_873 = disassemble(script_bytes_873)
@@ -729,19 +739,19 @@ class Plugin(PluginProtocol):
             while (line := script_file_873.lines[script_13_address].parts)[0] != "VMReturn":
                 script_13_address += 1
 
-                if self.get_option("add_cave_connection", False):
+                if cave_connection:
                     if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 524:
                         line.parts[2] = patch_data["Wellspring Cave - Rock Smash Encounter"]
                     if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 525:
                         line.parts[2] = patch_data["Challenger's Cave - Rock Smash Encounter"]
 
-                if "rocks" in self.get_option("route_13_roadblocks", "wingulls"):
-                    if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 558:
-                        line.parts[2] = patch_data["Route 13 - Rock Smash Encounter"]
-
-                if self.get_option("dreamyard_basement_rocks", False):
+                if dreamyard_rocks:
                     if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 557:
                         line.parts[2] = patch_data["Dreamyard Basement - Rock Smash Encounter"]
+
+                if route_13_rocks:
+                    if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 558:
+                        line.parts[2] = patch_data["Route 13 - Rock Smash Encounter"]
 
             script_bytes_873[:] = assemble(script_file_873)
 
