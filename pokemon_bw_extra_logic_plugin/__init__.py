@@ -62,12 +62,12 @@ class Plugin(PluginProtocol):
         cls.modify_rule(can_use_surf, surf_with_quake_badge)
 
         def strength_with_bolt_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM04 Strength", world.player) and world.hm_without_teaching))
+            return ((old_rule(state, world) or (state.has("HM04 Strength", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
                     and (state.has("Bolt Badge", world.player) or not world.hm_badge_requirement))
         cls.modify_rule(can_use_strength, strength_with_bolt_badge)
 
         def waterfall_with_freeze_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM05 Waterfall", world.player) and world.hm_without_teaching))
+            return ((old_rule(state, world) or (state.has("HM05 Waterfall", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
                     and (state.has("Freeze Badge", world.player) or not world.hm_badge_requirement))
         cls.modify_rule(can_use_waterfall, waterfall_with_freeze_badge)
 
@@ -536,7 +536,7 @@ class Plugin(PluginProtocol):
 
     def patch(self):
         import orjson
-        from worlds.pokemon_bw.patch.script_editing import disassemble, assemble
+        from worlds.pokemon_bw.patch.script_editing import disassemble, assemble, Line
         from .utils import DEFAULT_STARTING_TOWN, STARTING_HOUSES, EXTRA_EXITS, DARK_AREA_ZONES, set_warp_target
 
         # Starting Town
@@ -568,6 +568,9 @@ class Plugin(PluginProtocol):
 
 
         # Force Dowsing MCHN
+        loaded_file = pkgutil.get_data(__name__, f"files/a057/865")
+        narc_file = self.get_from_narc("a/0/5/7", 865)
+        self.otpp_patch_array(narc_file, loaded_file)
         if self.world.options.modify_logic.is_require_dowsing and self.get_option("force_dowsing_mchn", False):
             script_bytes_865 = self.get_from_narc("a/0/5/7", 865)
             script_file_865 = disassemble(script_bytes_865)
@@ -770,7 +773,6 @@ class Plugin(PluginProtocol):
             insert_address = flags_routine_address
             while script_file_866.lines[insert_address].parts[0] != "VMReturn":
                 insert_address += 1
-
             script_file_866.lines[insert_address:insert_address] = [
                 Line("command", ["WorkSetConst", 0x407B, 3]),
                 Line("command", ["WorkSetConst", 0x407A, 2]),
@@ -791,10 +793,9 @@ class Plugin(PluginProtocol):
                 Line("command", ["FlagSet", 574]),
                 Line("command", ["FlagSet", 635]),
                 Line("command", ["FlagReset", 675]),
-                Line("command", ["WorkSetConst", 561]),
+                Line("command", ["FlagSet", 561]),
                 Line("command", ["WorkSetConst", 0x40E7, 1]),
             ]
-            
             script_bytes_866[:] = assemble(script_file_866)
 
             # Required
@@ -802,7 +803,7 @@ class Plugin(PluginProtocol):
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 824, 866]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 824, 864, 866]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)

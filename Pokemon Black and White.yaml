@@ -942,6 +942,13 @@ Pokemon Black and White:
     # Refer to the Text Plando guide of this game for further information.
     []
 
+  reusable_tms:
+    # Enables reusable TMs, allowing for the reuse of TMs.
+    'on': 50
+    yes_please: 0
+    of_course: 0
+    im_not_a_masochist: 0
+
   plugin_options:
     # This can be used to define certain options that are used by plugins.
     # The main apworld will ignore this option entirely.
@@ -1164,13 +1171,6 @@ Pokemon Black and White:
       remove_surf_bike_music: 'false'
       skip_intro: 'false'
       skip_intro_gender: {male: 50, female: 50}
-
-  reusable_tms:
-    # Enables reusable TMs, allowing for the reuse of TMs.
-    'on': 50
-    yes_please: 0
-    of_course: 0
-    im_not_a_masochist: 0
 
   ###########################
   # Item & Location Options #
