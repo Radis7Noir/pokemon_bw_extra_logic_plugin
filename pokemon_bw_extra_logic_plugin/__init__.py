@@ -36,45 +36,19 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.data.locations.story_events import table as story_events_table
         from worlds.pokemon_bw.data.trainers.data import table as trainer_table
         from worlds.pokemon_bw.data import AndExtRules as AND
-        from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength,
-                                                            can_use_waterfall, can_use_dive, dark_cave,
-                                                            has_liberty_pass)
-        from .utils import BADGES, GYMS, TOWN_LIST, ALL_DARK_AREAS
+        from worlds.pokemon_bw.data.locations.rules import (has_liberty_pass)
+        from .utils import TOWN_LIST
+        from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
+                            waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
+                            has_liberty_pass_and_ss_ticket, has_encountered_victini, pinwheel_forest_grunts_rule,
+                            pinwheel_forest_bridges_rule, pinwheel_forest_twins_rule, giant_chasm_trees_enabled,
+                            add_cave_connection_enabled, cave_connection_rule, add_pass_enabled, add_ss_ticket_enabled,
+                            dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_enabled, dreamyard_basement_rocks_enabled,
+                            route_13_boulder_enabled, route_13_rocks_enabled, victory_road_4f_boulder_rule,
+                            randomized_dark_area_dragonspiral_tower, randomized_dark_area_victory_road)
 
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
-
-
-        # HM rules
-        def can_use_rock_smash(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return (state.has("TM94 Rock Smash", world.player)
-                    and (state.has_any(world.rock_smash_species, world.player) or world.hm_without_teaching)
-                    and (state.has("Basic Badge", world.player) or not world.hm_badge_requirement))
-
-        def cut_with_trio_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-           return ((old_rule(state, world) or (state.has("HM01 Cut", world.player) and world.hm_without_teaching))
-                    and (state.has("Trio Badge", world.player) or not world.hm_badge_requirement))
-        cls.modify_rule(can_use_cut, cut_with_trio_badge)
-
-        def surf_with_quake_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM03 Surf", world.player) and world.hm_without_teaching))
-                    and (state.has("Quake Badge", world.player) or not world.hm_badge_requirement))
-        cls.modify_rule(can_use_surf, surf_with_quake_badge)
-
-        def strength_with_bolt_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM04 Strength", world.player) and world.hm_without_teaching))
-                    and (state.has("Bolt Badge", world.player) or not world.hm_badge_requirement))
-        cls.modify_rule(can_use_strength, strength_with_bolt_badge)
-
-        def waterfall_with_freeze_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM05 Waterfall", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
-                    and (state.has("Freeze Badge", world.player) or not world.hm_badge_requirement))
-        cls.modify_rule(can_use_waterfall, waterfall_with_freeze_badge)
-
-        def dive_with_legend_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM06 Dive", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
-                    and (state.has("Legend Badge", world.player) or not world.hm_badge_requirement))
-        cls.modify_rule(can_use_dive, dive_with_legend_badge)
 
 
         # Randomize Starting Town
@@ -102,15 +76,6 @@ class Plugin(PluginProtocol):
 
 
         # Cynthia Requirement
-        def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            if not state.has_from_list_unique(BADGES, world.player, world.cynthia_badges):
-                return False
-            if not state.has_from_list_unique(GYMS, world.player, world.cynthia_gyms):
-                return False
-            if "Post-Ghetsis" in world.cynthia_requirement and not state.has("[Event] Defeating Ghetsis", world.player):
-                return False
-            return True
-
         for event in story_events_table:
             if event.name == "Defeating Cynthia":
                 story_events_table.remove(event)
@@ -119,17 +84,6 @@ class Plugin(PluginProtocol):
 
 
         # add_item Roadblocks
-        def add_pass_enabled(world: "PokemonBWWorld") -> bool:
-            return world.options.plugin_options.value.get("extra_logic", {}).get("add_pass", False)
-        def add_ss_ticket_enabled(world: "PokemonBWWorld") -> bool:
-            return world.options.plugin_options.value.get("extra_logic", {}).get("add_pass", False)
-        def cave_connection_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            if not can_use_rock_smash(state, world):
-                return False
-            if any(area in world.dark_areas for area in ("Wellspring Cave 1F", "Challenger's Cave")):
-                return dark_cave(state, world)
-            return True
-
         region_connections.connections.append(RegionConnectionData(
             "Wellspring Cave Entrance", "Challenger's Cave B1F", "Virtual", (), "Cave to Cave Warp",
             rule=cave_connection_rule,
@@ -146,8 +100,6 @@ class Plugin(PluginProtocol):
             fixed=True
         ))
 
-        def has_liberty_pass_and_ss_ticket(state: CollectionState, world: "PokemonBWWorld") -> bool:
-                return state.has("Liberty Pass", world.player) and state.has("S.S. Ticket", world.player)
         region_connections.connections.append(RegionConnectionData(
             "Liberty Garden", "P2 Laboratory Outside", "Virtual", (), "Sailing with Liberty Pass",
             rule=has_liberty_pass,
@@ -156,10 +108,6 @@ class Plugin(PluginProtocol):
             fixed=True
         ))
 
-        def has_liberty_pass_and_ss_ticket(state: CollectionState, world: "PokemonBWWorld") -> bool:
-                return state.has("Liberty Pass", world.player) and state.has("S.S. Ticket", world.player)
-        def has_encountered_victini(state: CollectionState, world: "PokemonBWWorld") -> bool:
-                return state.has("[Event] Encounter Victini", world.player)
         region_connections.connections.append(RegionConnectionData(
             "Liberty Garden", "Undella Town", "Virtual", (), "Sailing with Liberty Pass and S.S. Ticket",
             rule=AND(has_liberty_pass_and_ss_ticket, has_encountered_victini),
@@ -171,20 +119,6 @@ class Plugin(PluginProtocol):
 
 
         # Pinwheel Forest Access
-        def pinwheel_forest_grunts_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            if "loot_sack" in world.pinwheel_forest_access and "or" not in world.pinwheel_forest_access:
-                return state.has("Loot Sack", world.player)
-            if "lenora" in world.pinwheel_forest_access:
-                return state.has("Loot Sack", world.player) or state.has("[Event] Defeating Lenora", world.player)
-            if "cut" in world.pinwheel_forest_access:
-                return True
-
-        def pinwheel_forest_bridges_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or can_use_cut(state, world)
-
-        def pinwheel_forest_twins_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or state.has("Loot Sack", world.player)
-
         regions.region_list["Pinwheel Forest Center South"] = RegionData(
             "Dungeon", 155, True, full_map=False, inclusion_rule=None
         )
@@ -244,14 +178,6 @@ class Plugin(PluginProtocol):
 
 
         # Dragonspiral Tower Extra Boulder
-        def dragonspiral_tower_2f_boulder_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            if world.options.plugin_options.value.get("extra_logic", {}).get("dragonspiral_tower_extra_boulder", False):
-                return can_use_strength(state, world)
-            return True
-
-        def randomized_dark_area_dragonspiral_tower(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return dark_cave(state, world) or "Dragonspiral Tower" not in world.dark_areas
-
         regions.region_list["Dragonspiral Tower 2F South Entrance"] = RegionData(
             "Dungeon", 208, True, full_map=False, inclusion_rule=None
         )
@@ -274,14 +200,6 @@ class Plugin(PluginProtocol):
 
 
         # Victory Road Boulder
-        def victory_road_4f_boulder_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            if "strength_required" in world.options.plugin_options.value.get("extra_logic", {}).get("victory_road_4f_boulder", "vanilla"):
-                return can_use_strength(state, world)
-            return True
-
-        def randomized_dark_area_victory_road(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return dark_cave(state, world) or "Dragonspiral Tower" not in world.dark_areas
-
         regions.region_list["Victory Road 4F Left Cave Southwest Entrance"] = RegionData(
             "Dungeon", 224, True, full_map=False, inclusion_rule=None
         )
@@ -337,57 +255,36 @@ class Plugin(PluginProtocol):
 
 
         # Route 13 Boulder
-        def route_13_boulder_enabled(world: "PokemonBWWorld") -> bool:
-            if "boulder" not in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
-                return False
-            return True
         if route_13_boulder_enabled:
             for connection in region_connections.connections:
                 if connection.entrance_name == "Route 13 North East [blocking strength boulder or over water]":
                     region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(rule=can_use_surf or can_use_strength,
-                                                                              rule_2=can_use_surf))
+                    region_connections.connections.append(connection._replace(rule=surf_with_quake_badge or strength_with_bolt_badge,
+                                                                              rule_2=surf_with_quake_badge))
                     break
 
 
         # Dreamyard Boulder
-        def dreamyard_boulder_enabled(world: "PokemonBWWorld") -> bool:
-            if not world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", False):
-                return False
-            return True
         if dreamyard_boulder_enabled:
             for connection in region_connections.connections:
                 if connection.entrance_name == "Dreamyard South [strength boulder]":
                     region_connections.connections.remove(connection)
                     region_connections.connections.append(connection._replace(rule=None,
-                                                                              rule_2=can_use_strength)
+                                                                              rule_2=strength_with_bolt_badge)
                                                                             )
                     break
 
 
         # Giant Chasm Cut Trees
-        def giant_chasm_trees_enabled(world: "PokemonBWWorld") -> bool:
-            if not world.options.plugin_options.value.get("extra_logic", {}).get("giant_chasm_cut_trees", False):
-                return False
-            return True
         if giant_chasm_trees_enabled:
             for connection in region_connections.connections:
                 if connection.entrance_name == "Giant Chasm Crater [center pond]":
                     region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(rule=can_use_cut))
+                    region_connections.connections.append(connection._replace(rule=cut_with_trio_badge))
                     break
 
 
         # Rock Smash Encounters
-        def add_cave_connection_enabled(world: "PokemonBWWorld") -> bool:
-            return world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False)
-        def dreamyard_basement_rocks_enabled(world: "PokemonBWWorld") -> bool:
-            return world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_basement_rocks", False)
-        def route_13_rocks_enabled(world: "PokemonBWWorld") -> bool:
-            if "rocks" not in world.route_13_roadblocks:
-                return False
-            return True
-
         if route_13_rocks_enabled:
             for connection in region_connections.connections:
                 if connection.region_1 == "Route 13 South" and connection.region_2 == "Undella Town Gate":
@@ -427,10 +324,6 @@ class Plugin(PluginProtocol):
     def create_items_main_only(self, item_pool: list["PokemonBWItem"]):
         from BaseClasses import LocationProgressType
 
-        def route_13_rocks_enabled(world: "PokemonBWWorld") -> bool:
-            if "rocks" not in world.route_13_roadblocks:
-                return False
-            return True
         if self.get_option("add_cave_connection", False) or route_13_rocks_enabled or self.get_option("dreamyard_basement_rocks", False):
             for item in item_pool:
                 if item.name == "TM94 Rock Smash":
