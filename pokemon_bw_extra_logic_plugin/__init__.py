@@ -37,7 +37,11 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.data.trainers.data import table as trainer_table
         from worlds.pokemon_bw.data import AndExtRules as AND
         from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength,
-                                                            can_use_waterfall, can_use_dive, has_liberty_pass)
+                                                            can_use_waterfall, can_use_dive, has_liberty_pass,
+                                                            can_set_winter, can_set_autumn, can_set_summer,
+                                                            can_set_spring, can_set_other_than_winter,
+                                                            encounter_can_set_spring, encounter_can_set_summer,
+                                                            encounter_can_set_autumn, encounter_can_set_winter)
         from .utils import TOWN_LIST
         from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
                             waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
@@ -46,18 +50,32 @@ class Plugin(PluginProtocol):
                             add_cave_connection_enabled, cave_connection_rule, add_pass_enabled, add_ss_ticket_enabled,
                             dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_enabled, dreamyard_basement_rocks_enabled,
                             route_13_boulder_enabled, route_13_rocks_enabled, victory_road_4f_boulder_rule,
-                            randomized_dark_area_dragonspiral_tower, randomized_dark_area_victory_road)
+                            randomized_dark_area_dragonspiral_tower, randomized_dark_area_victory_road, can_set_or_start_winter,
+                            can_set_or_start_autumn, can_set_or_start_summer, can_set_or_start_spring,
+                            can_set_or_start_other_than_winter, encounter_can_set_or_start_spring,
+                            encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
+                            encounter_can_set_or_start_winter)
 
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
 
 
-        # HM Rules
+        # Rule Edits
         cls.modify_rule(can_use_cut, cut_with_trio_badge)
         cls.modify_rule(can_use_surf, surf_with_quake_badge)
         cls.modify_rule(can_use_strength, strength_with_bolt_badge)
         cls.modify_rule(can_use_waterfall, waterfall_with_freeze_badge)
         cls.modify_rule(can_use_dive, dive_with_legend_badge)
+        cls.modify_rule(can_set_winter, can_set_or_start_winter)
+        cls.modify_rule(can_set_autumn, can_set_or_start_autumn)
+        cls.modify_rule(can_set_summer, can_set_or_start_summer)
+        cls.modify_rule(can_set_spring, can_set_or_start_spring)
+        cls.modify_rule(can_set_other_than_winter, can_set_or_start_other_than_winter)
+        cls.modify_rule(encounter_can_set_spring, encounter_can_set_or_start_spring)
+        cls.modify_rule(encounter_can_set_summer, encounter_can_set_or_start_summer)
+        cls.modify_rule(encounter_can_set_autumn, encounter_can_set_or_start_autumn)
+        cls.modify_rule(encounter_can_set_winter, encounter_can_set_or_start_winter)
+
 
         # Randomize Starting Town
         def get_starting_town_inclusion_rule(t: str) -> "Callable[[PokemonBWWorld], bool]":
@@ -418,6 +436,8 @@ class Plugin(PluginProtocol):
         self.world.pinwheel_forest_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
         self.world.route_13_roadblocks = self.get_option("route_13_roadblocks", "wingulls")
 
+        # season
+        self.slot_data["starting_season"] = self.world.starting_season
 
 
     def write_patch(self, opened_zipfile: ZipFile):

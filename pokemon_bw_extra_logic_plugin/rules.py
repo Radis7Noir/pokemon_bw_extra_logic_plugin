@@ -29,6 +29,33 @@ def dive_with_legend_badge(old_rule: "ExtendedRule", state: CollectionState, wor
     return ((old_rule(state, world) or (state.has("HM06 Dive", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
             and (state.has("Legend Badge", world.player) or not world.hm_badge_requirement))
 
+def can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Winter")))
+
+def can_set_or_start_autumn(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Autumn")))
+
+def can_set_or_start_summer(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Summer")))
+
+def can_set_or_start_spring(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" or world.options.season_control == "changeable") and world.starting_season == "Spring"))
+
+def can_set_or_start_other_than_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" or world.options.season_control == "changeable") and world.starting_season != "Winter"))
+
+def encounter_can_set_or_start_spring(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" or world.options.season_control == "changeable") and world.starting_season == "Spring"))
+
+def encounter_can_set_or_start_summer(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Summer")))
+
+def encounter_can_set_or_start_autumn(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Autumn")))
+
+def encounter_can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Winter")))
+
 def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if not state.has_from_list_unique(BADGES, world.player, world.cynthia_badges):
         return False
