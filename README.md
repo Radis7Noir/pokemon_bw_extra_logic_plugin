@@ -1,14 +1,14 @@
 # Pokémon BW Extra Logic APworld Plugin
 An optional APworld that adds new logic to the main BW APworld
 
-This plugin is currently only comptabile with v0.3.35+ of the main BW APworld.
+The latest version of this plugin (v2.0.x) is comptabile with v0.4.x of the main BW APworld.
 
 ## Important Note
-- The host MUST have the plugin installed before generating to ensure the logic of the main APworld is properly updated
+The host MUST have the plugin installed before generating to ensure the logic of the main APworld is properly updated
 
 ## Features
 ### ROM Changes
-- While most changes come directly from options, some of the QoL plugin ROM changes have been ported to ensure compatibility between the two plugins.
+While most changes come directly from options, some of the QoL plugin ROM changes have been ported to ensure compatibility between the two plugins.
 - Some of them include:
   - The tutorial skip
   - Roadblocks working from both sides
@@ -16,7 +16,7 @@ This plugin is currently only comptabile with v0.3.35+ of the main BW APworld.
   - Elite 4 skip
 
 ### Options
-- Check out the [YAML Template](https://github.com/Radis7Noir/pokemon_bw_extra_logic_plugin/blob/main/Pokemon%20Black%20and%20White.yaml#L959) file to see the options and their descriptions.
+Check out the [YAML Template](https://github.com/Radis7Noir/pokemon_bw_extra_logic_plugin/blob/main/Pokemon%20Black%20and%20White.yaml#L959) file to see the options and their descriptions.
 
 ## Installation
 - Download the latest release of the plugin APworld
@@ -54,7 +54,6 @@ This plugin is currently only comptabile with v0.3.35+ of the main BW APworld.
 
 ### Contributors
 - Slimey for creating the BW apworld, the plugin system and helping me with the code. They also wrote a lot of code templates that could be re-used through the file and fixed a lot of my broken code.
-
 ### Tools and Resources
 - The Kingdom of DS Hacking Discord server for various tutorials and offsets
 - Multiple AR codes from unknwon contibutors
