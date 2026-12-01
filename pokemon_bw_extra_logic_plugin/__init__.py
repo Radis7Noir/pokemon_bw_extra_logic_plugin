@@ -36,7 +36,8 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.data.locations.story_events import table as story_events_table
         from worlds.pokemon_bw.data.trainers.data import table as trainer_table
         from worlds.pokemon_bw.data import AndExtRules as AND
-        from worlds.pokemon_bw.data.locations.rules import (has_liberty_pass)
+        from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength,
+                                                            can_use_waterfall, can_use_dive, has_liberty_pass)
         from .utils import TOWN_LIST
         from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
                             waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
@@ -50,6 +51,13 @@ class Plugin(PluginProtocol):
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
 
+
+        # HM Rules
+        cls.modify_rule(can_use_cut, cut_with_trio_badge)
+        cls.modify_rule(can_use_surf, surf_with_quake_badge)
+        cls.modify_rule(can_use_strength, strength_with_bolt_badge)
+        cls.modify_rule(can_use_waterfall, waterfall_with_freeze_badge)
+        cls.modify_rule(can_use_dive, dive_with_legend_badge)
 
         # Randomize Starting Town
         def get_starting_town_inclusion_rule(t: str) -> "Callable[[PokemonBWWorld], bool]":
@@ -259,8 +267,8 @@ class Plugin(PluginProtocol):
             for connection in region_connections.connections:
                 if connection.entrance_name == "Route 13 North East [blocking strength boulder or over water]":
                     region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(rule=surf_with_quake_badge or strength_with_bolt_badge,
-                                                                              rule_2=surf_with_quake_badge))
+                    region_connections.connections.append(connection._replace(rule=can_use_surf or can_use_strength,
+                                                                              rule_2=can_use_surf))
                     break
 
 
@@ -270,7 +278,7 @@ class Plugin(PluginProtocol):
                 if connection.entrance_name == "Dreamyard South [strength boulder]":
                     region_connections.connections.remove(connection)
                     region_connections.connections.append(connection._replace(rule=None,
-                                                                              rule_2=strength_with_bolt_badge)
+                                                                              rule_2=can_use_strength)
                                                                             )
                     break
 
@@ -280,7 +288,7 @@ class Plugin(PluginProtocol):
             for connection in region_connections.connections:
                 if connection.entrance_name == "Giant Chasm Crater [center pond]":
                     region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(rule=cut_with_trio_badge))
+                    region_connections.connections.append(connection._replace(rule=can_use_cut))
                     break
 
 
@@ -323,6 +331,8 @@ class Plugin(PluginProtocol):
 
     def create_items_main_only(self, item_pool: list["PokemonBWItem"]):
         from BaseClasses import LocationProgressType
+        from .rules import (route_13_rocks_enabled)
+
 
         if self.get_option("add_cave_connection", False) or route_13_rocks_enabled or self.get_option("dreamyard_basement_rocks", False):
             for item in item_pool:
