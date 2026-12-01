@@ -396,26 +396,26 @@ class Plugin(PluginProtocol):
                         rule=can_use_rock_smash
                     ))
 
-        static.static["Rock Smash Encounter - Wellspring Cave 1F"] = StaticEncounterData(
+        static.static["Wellspring Cave 1F - Rock Smash Encounter"] = StaticEncounterData(
             -1, (524, 0), (524, 0), "Wellspring Cave Entrance",
             add_cave_connection_enabled,
             can_use_rock_smash,
             fixed=False
         )
-        static.static["Rock Smash Encounter - Challenger's Cave B1F"] = StaticEncounterData(
+        static.static["Challenger's Cave B1F - Rock Smash Encounter"] = StaticEncounterData(
             -1, (525, 0), (525, 0), "Challenger's Cave B1F",
             add_cave_connection_enabled,
             can_use_rock_smash,
             fixed=False
         )
-        static.static["Rock Smash Encounter - Route 13"] = StaticEncounterData(
+        static.static["Route 13 - Rock Smash Encounter"] = StaticEncounterData(
             -1, (558, 0), (558, 0), "Route 13 South",
             route_13_rocks_enabled,
             can_use_rock_smash,
             fixed=False
         )
 
-        static.static["Rock Smash Encounter - Dreamyard Basement"] = StaticEncounterData(
+        static.static["Dreamyard Basement - Rock Smash Encounter"] = StaticEncounterData(
             -1, (557, 0), (557, 0), "Dreamyard Basement North West",
             dreamyard_basement_rocks_enabled,
             can_use_rock_smash,
@@ -748,9 +748,9 @@ class Plugin(PluginProtocol):
 
                 if cave_connection:
                     if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 524:
-                        line.parts[2] = patch_data["Wellspring Cave - Rock Smash Encounter"]
+                        line.parts[2] = patch_data["Wellspring Cave 1F - Rock Smash Encounter"]
                     if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 525:
-                        line.parts[2] = patch_data["Challenger's Cave - Rock Smash Encounter"]
+                        line.parts[2] = patch_data["Challenger's Cave B1F - Rock Smash Encounter"]
 
                 if dreamyard_rocks:
                     if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 557:
