@@ -62,7 +62,7 @@ class Plugin(PluginProtocol):
         cls.modify_rule(can_use_surf, surf_with_quake_badge)
 
         def strength_with_bolt_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM04 Strength", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
+            return ((old_rule(state, world) or (state.has("HM04 Strength", world.player) and world.hm_without_teaching))
                     and (state.has("Bolt Badge", world.player) or not world.hm_badge_requirement))
         cls.modify_rule(can_use_strength, strength_with_bolt_badge)
 
@@ -72,7 +72,7 @@ class Plugin(PluginProtocol):
         cls.modify_rule(can_use_waterfall, waterfall_with_freeze_badge)
 
         def dive_with_legend_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return ((old_rule(state, world) or (state.has("HM06 Dive", world.player) and world.hm_without_teaching))
+            return ((old_rule(state, world) or (state.has("HM06 Dive", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
                     and (state.has("Legend Badge", world.player) or not world.hm_badge_requirement))
         cls.modify_rule(can_use_dive, dive_with_legend_badge)
 
@@ -119,6 +119,10 @@ class Plugin(PluginProtocol):
 
 
         # add_item Roadblocks
+        def add_pass_enabled(world: "PokemonBWWorld") -> bool:
+            return world.options.plugin_options.value.get("extra_logic", {}).get("add_pass", False)
+        def add_ss_ticket_enabled(world: "PokemonBWWorld") -> bool:
+            return world.options.plugin_options.value.get("extra_logic", {}).get("add_pass", False)
         def cave_connection_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
             if not can_use_rock_smash(state, world):
                 return False
@@ -129,7 +133,7 @@ class Plugin(PluginProtocol):
         region_connections.connections.append(RegionConnectionData(
             "Wellspring Cave Entrance", "Challenger's Cave B1F", "Virtual", (), "Cave to Cave Warp",
             rule=cave_connection_rule,
-            inclusion_rule=lambda world: world.add_cave_connection,
+            inclusion_rule=add_cave_connection_enabled,
             one_way=False,
             fixed=True
         ))
@@ -137,7 +141,7 @@ class Plugin(PluginProtocol):
         region_connections.connections.append(RegionConnectionData(
             "Mistralton City", "Village Bridge", "Virtual", (), "Flying with Maglev Pass",
             rule=lambda state, world: state.has("Maglev Pass", world.player),
-            inclusion_rule=lambda world: world.add_pass,
+            inclusion_rule=add_pass_enabled,
             one_way=False,
             fixed=True
         ))
@@ -147,7 +151,7 @@ class Plugin(PluginProtocol):
         region_connections.connections.append(RegionConnectionData(
             "Liberty Garden", "P2 Laboratory Outside", "Virtual", (), "Sailing with Liberty Pass",
             rule=has_liberty_pass,
-            inclusion_rule=lambda world: world.add_ss_ticket,
+            inclusion_rule=add_ss_ticket_enabled,
             one_way=False,
             fixed=True
         ))
@@ -168,7 +172,7 @@ class Plugin(PluginProtocol):
 
         # Pinwheel Forest Access
         def pinwheel_forest_grunts_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            if "or" not in world.pinwheel_forest_access:
+            if "loot_sack" in world.pinwheel_forest_access and "or" not in world.pinwheel_forest_access:
                 return state.has("Loot Sack", world.player)
             if "lenora" in world.pinwheel_forest_access:
                 return state.has("Loot Sack", world.player) or state.has("[Event] Defeating Lenora", world.player)
@@ -176,10 +180,10 @@ class Plugin(PluginProtocol):
                 return True
 
         def pinwheel_forest_bridges_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return "cut" not in world.pinwheel_forest_access or can_use_cut(state, world)
+            return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or can_use_cut(state, world)
 
         def pinwheel_forest_twins_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-            return "cut" not in world.pinwheel_forest_access or state.has("Loot Sack", world.player)
+            return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or state.has("Loot Sack", world.player)
 
         regions.region_list["Pinwheel Forest Center South"] = RegionData(
             "Dungeon", 155, True, full_map=False, inclusion_rule=None
@@ -760,7 +764,7 @@ class Plugin(PluginProtocol):
 
 
 
-        # No QoL plugin
+        # QoL Plugin Compatibility
         if not any(p.name == "Pokemon BW QoL Plugin" for p in self.all_plugins):
 
             script_bytes_866 = self.get_from_narc("a/0/5/7", 866)
@@ -828,7 +832,7 @@ class Plugin(PluginProtocol):
             self.otpp_patch_array(narc_file, loaded_file)
 
             pinwheel_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
-            if "cut" in pinwheel_access or not "lenora" in pinwheel_access:
+            if "cut" in pinwheel_access or "lenora" not in pinwheel_access:
                 a057_38 = "loot_sack"
             else:
                 a057_38 = "lenora"

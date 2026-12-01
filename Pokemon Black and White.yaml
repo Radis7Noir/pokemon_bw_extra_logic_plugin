@@ -1127,7 +1127,6 @@ Pokemon Black and White:
     # Quality of Life #
     ###################
     qol:
-
       # Sets some quality of life options. Most of these cannot be changed in game,
       # but they can be changed later by adding them to the host.yaml file.
       #
