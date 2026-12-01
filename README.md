@@ -4,11 +4,11 @@ An optional APworld that adds new logic to the main BW APworld
 The latest version of this plugin (v2.0.x) is comptabile with v0.4.x of the main BW APworld.
 
 ## Important Note
-The host MUST have the plugin installed before generating to ensure the logic of the main APworld is properly updated
+The host MUST have the plugin installed before generating to ensure the logic of the main APworld is properly updated.
 
 ## Features
 ### ROM Changes
-While most changes come directly from options, some of the QoL plugin ROM changes have been ported to ensure compatibility between the two plugins.
+- While most changes come directly from options, some of the QoL plugin ROM changes have been ported to ensure compatibility between the two plugins.
 - Some of them include:
   - The tutorial skip
   - Roadblocks working from both sides
