@@ -436,9 +436,6 @@ class Plugin(PluginProtocol):
         self.world.pinwheel_forest_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
         self.world.route_13_roadblocks = self.get_option("route_13_roadblocks", "wingulls")
 
-        # season
-        self.slot_data["starting_season"] = self.world.starting_season
-
 
     def write_patch(self, opened_zipfile: ZipFile):
         import orjson
