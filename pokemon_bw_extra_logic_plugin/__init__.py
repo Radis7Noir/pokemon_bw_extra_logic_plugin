@@ -817,6 +817,8 @@ class Plugin(PluginProtocol):
                 self.otpp_patch_array(narc_file, loaded_file)
 
             # Options
+            ov_21 = self.get_overlay(21)
+            ov_21[0x036f8:0x036fa] = b'\xc0\x46'  # Makes the water interactable without a Pokémon that knows Surf
             badge_req = self.get_option("hm_badge_requirement", False)
             no_teaching = self.get_option("hm_without_teaching", False)
             if badge_req and no_teaching:
