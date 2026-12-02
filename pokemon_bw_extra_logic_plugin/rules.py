@@ -87,7 +87,7 @@ def pinwheel_forest_twins_rule(state: CollectionState, world: "PokemonBWWorld") 
     return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or state.has("Loot Sack", world.player)
 
 def giant_chasm_trees_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False):
+    if world.options.plugin_options.value.get("extra_logic", {}).get("giant_chasm_cut_trees", False):
         return can_use_cut(state, world)
     return True
 

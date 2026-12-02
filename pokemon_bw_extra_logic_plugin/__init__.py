@@ -647,7 +647,7 @@ class Plugin(PluginProtocol):
 
         # Dreamyard Basement Rocks
         if self.get_option("dreamyard_basement_rocks", False):
-            loaded_file = pkgutil.get_data(__name__, f"files/a125/add_rock_smash/153")
+            loaded_file = pkgutil.get_data(__name__, f"files/a125/add_rock_smash/153_rock_smash")
             narc_file = self.get_from_narc("a/1/2/5", 153)
             self.otpp_patch_array(narc_file, loaded_file)
 
