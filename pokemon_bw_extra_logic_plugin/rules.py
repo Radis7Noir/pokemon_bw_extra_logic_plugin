@@ -6,27 +6,27 @@ from .utils import BADGES, GYMS
 
 def can_use_rock_smash(state: CollectionState, world: "PokemonBWWorld") -> bool:
     return (state.has("TM94 Rock Smash", world.player)
-            and (state.has_any(world.rock_smash_species, world.player) or world.hm_without_teaching)
-            and (state.has("Basic Badge", world.player) or not world.hm_badge_requirement))
+            and (state.has_any(world.rock_smash_species, world.player) and not world.hm_without_teaching) or
+            (world.hm_without_teaching and (state.has("Basic Badge", world.player) or not world.hm_badge_requirement)))
 
 def cut_with_trio_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world) or (state.has("HM01 Cut", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM01 Cut", world.player) and world.hm_without_teaching))
             and (state.has("Trio Badge", world.player) or not world.hm_badge_requirement))
 
 def surf_with_quake_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world) or (state.has("HM03 Surf", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM03 Surf", world.player) and world.hm_without_teaching))
             and (state.has("Quake Badge", world.player) or not world.hm_badge_requirement))
 
 def strength_with_bolt_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world) or (state.has("HM04 Strength", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM04 Strength", world.player) and world.hm_without_teaching))
             and (state.has("Bolt Badge", world.player) or not world.hm_badge_requirement))
 
 def waterfall_with_freeze_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world) or (state.has("HM05 Waterfall", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM05 Waterfall", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
             and (state.has("Freeze Badge", world.player) or not world.hm_badge_requirement))
 
 def dive_with_legend_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world) or (state.has("HM06 Dive", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM06 Dive", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
             and (state.has("Legend Badge", world.player) or not world.hm_badge_requirement))
 
 def can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
