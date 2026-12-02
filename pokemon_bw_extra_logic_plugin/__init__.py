@@ -47,8 +47,9 @@ class Plugin(PluginProtocol):
                             waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
                             has_liberty_pass_and_ss_ticket, has_encountered_victini, pinwheel_forest_grunts_rule,
                             pinwheel_forest_bridges_rule, pinwheel_forest_twins_rule, giant_chasm_trees_enabled,
-                            add_cave_connection_enabled, cave_connection_rule, add_pass_enabled, add_ss_ticket_enabled,
-                            dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_north, dreamyard_basement_rocks_enabled,
+                            add_cave_connection_enabled, cave_connection_rule, cave_connection_item_rule, add_pass_enabled, add_ss_ticket_enabled,
+                            dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_north_rule, dreamyard_boulder_south_rule,
+                            dreamyard_basement_rocks_rule,
                             route_13_boulder_enabled, route_13_rocks_enabled, route_13_wingulls_disabled, victory_road_4f_boulder_rule,
                             randomized_dark_area_dragonspiral_tower, randomized_dark_area_victory_road, can_set_or_start_winter,
                             can_set_or_start_autumn, can_set_or_start_summer, can_set_or_start_spring,
@@ -117,6 +118,11 @@ class Plugin(PluginProtocol):
             one_way=False,
             fixed=True
         ))
+
+        overworld_items.table["Wellspring Cave - 1F north east item"] = overworld_items.table["Wellspring Cave - 1F north east item"]._replace(rule=cave_connection_item_rule)
+        hidden_items.table["Wellspring Cave - 1F hidden item #1"] = hidden_items.table["Wellspring Cave - 1F hidden item #1"]._replace(rule=cave_connection_item_rule)
+        overworld_items.table["Challenger's Cave - B1F south item"] = overworld_items.table["Challenger's Cave - B1F south item"]._replace(rule=cave_connection_item_rule)
+
 
         region_connections.connections.append(RegionConnectionData(
             "Mistralton City", "Village Bridge", "Virtual", (), "Flying with Maglev Pass",
@@ -296,13 +302,13 @@ class Plugin(PluginProtocol):
 
 
         # Dreamyard Boulder
-        if dreamyard_boulder_north:
-            for connection in region_connections.connections:
-                if connection.region_1 == "Dreamyard South" and connection.region_2 == "Dreamyard Entrance":
-                    region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(rule=None,
-                                                                              rule_2=can_use_strength))
-
+        for connection in region_connections.connections:
+            if connection.region_1 == "Dreamyard South" and connection.region_2 == "Dreamyard Entrance":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(connection._replace(rule=dreamyard_boulder_south_rule,
+                                                                            rule_2=dreamyard_boulder_north_rule,
+                                                                            one_way=False))
+                break
 
         # Giant Chasm Cut Trees
         if giant_chasm_trees_enabled:
@@ -322,18 +328,15 @@ class Plugin(PluginProtocol):
                     ))
 
 
-        if dreamyard_basement_rocks_enabled:
-            for connection in region_connections.connections:
-                if connection.region_1 == "Dreamyard South" and connection.region_2 == "Dreamyard Basement North West":
-                    region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(
-                        rule=can_use_rock_smash
-                    ))
+        for connection in region_connections.connections:
+            if connection.region_1 == "Dreamyard South" and connection.region_2 == "Dreamyard Basement North West":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(connection._replace(
+                    rule=dreamyard_basement_rocks_rule))
+                break
 
-        if add_cave_connection_enabled:
-            overworld_items.table["Wellspring Cave - 1F north east item"] = overworld_items.table["Wellspring Cave - 1F north east item"]._replace(rule=can_use_rock_smash)
-            hidden_items.table["Wellspring Cave - 1F hidden item #1"] = hidden_items.table["Wellspring Cave - 1F hidden item #1"]._replace(rule=can_use_rock_smash)
-            overworld_items.table["Challenger's Cave - B1F south item"] = overworld_items.table["Challenger's Cave - B1F south item"]._replace(rule=can_use_rock_smash)
+
+
 
         static.static["Wellspring Cave 1F - Rock Smash Encounter"] = StaticEncounterData(
             -1, (524, 0), (524, 0), "Wellspring Cave Entrance",

@@ -103,6 +103,11 @@ def cave_connection_rule(state: CollectionState, world: "PokemonBWWorld") -> boo
         return dark_cave(state, world)
     return True
 
+def cave_connection_item_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False):
+        return can_use_rock_smash(state, world)
+    return True
+
 def add_pass_enabled(world: "PokemonBWWorld") -> bool:
     if not world.options.plugin_options.value.get("extra_logic", {}).get("add_pass", False):
         return False
@@ -118,14 +123,19 @@ def dragonspiral_tower_2f_boulder_rule(state: CollectionState, world: "PokemonBW
         return can_use_strength(state, world)
     return True
 
-def dreamyard_boulder_north(world: "PokemonBWWorld") -> bool:
-    if "north" not in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
-        return False
-    return True
+def dreamyard_boulder_north_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if "north" in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
+        return can_use_strength(state, world)
+    return False
 
-def dreamyard_basement_rocks_enabled(world: "PokemonBWWorld") -> bool:
-    if not world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_basement_rocks", False):
-        return False
+def dreamyard_boulder_south_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not "north" in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
+        return can_use_strength(state, world)
+    return False
+
+def dreamyard_basement_rocks_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_basement_rocks", False):
+        return can_use_rock_smash(state, world)
     return True
 
 def route_13_boulder_enabled(world: "PokemonBWWorld") -> bool:
