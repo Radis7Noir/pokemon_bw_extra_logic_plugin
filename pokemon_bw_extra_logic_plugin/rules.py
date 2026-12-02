@@ -30,31 +30,31 @@ def dive_with_legend_badge(old_rule: "ExtendedRule", state: CollectionState, wor
             and (state.has("Legend Badge", world.player) or not world.hm_badge_requirement))
 
 def can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Winter")))
+    return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Winter" and state.has("Winter", world.player))
 
 def can_set_or_start_autumn(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Autumn")))
+    return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Autumn" and state.has("Autumn", world.player))
 
 def can_set_or_start_summer(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Summer")))
+    return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Summer" and state.has("Summer", world.player))
 
 def can_set_or_start_spring(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" or world.options.season_control == "changeable") and world.starting_season == "Spring"))
+    return old_rule(state, world) or (world.starting_season == "Spring" and (world.options.season_control == "changeable" or (world.options.season_control == "randomized" and state.has("Spring", world.player))))
 
 def can_set_or_start_other_than_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" or world.options.season_control == "changeable") and world.starting_season != "Winter"))
+    return old_rule(state, world) or (world.starting_season != "Winter" and (world.options.season_control == "changeable" or (world.options.season_control == "randomized" and state.has(world.starting_season, world.player))))
 
 def encounter_can_set_or_start_spring(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" or world.options.season_control == "changeable") and world.starting_season == "Spring"))
+    return old_rule(state, world) or (world.starting_season == "Spring" and (world.options.season_control == "changeable" or (world.options.season_control == "randomized" and state.has("Spring", world.player))))
 
 def encounter_can_set_or_start_summer(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Summer")))
+    return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Summer" and state.has("Summer", world.player))
 
 def encounter_can_set_or_start_autumn(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Autumn")))
+    return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Autumn" and state.has("Autumn", world.player))
 
 def encounter_can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return ((old_rule(state, world)) or ((world.options.season_control == "randomized" and world.starting_season == "Winter")))
+    return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Winter" and state.has("Winter", world.player))
 
 def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if not state.has_from_list_unique(BADGES, world.player, world.cynthia_badges):

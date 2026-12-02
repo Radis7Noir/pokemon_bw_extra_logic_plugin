@@ -351,23 +351,27 @@ class Plugin(PluginProtocol):
         from BaseClasses import LocationProgressType
         from .rules import (route_13_rocks_enabled)
 
-
-        if self.get_option("add_cave_connection", False) or route_13_rocks_enabled or self.get_option("dreamyard_basement_rocks", False):
+        # TM94 Rock Smash
+        if self.get_option("add_cave_connection", False) or route_13_rocks_enabled(self.world) or self.get_option("dreamyard_basement_rocks", False):
             for item in item_pool:
                 if item.name == "TM94 Rock Smash":
                     item.classification = ItemClassification.progression
 
         # Add S.S. Ticket
         if self.get_option("add_ss_ticket", False):
-            if item.name == "S.S. Ticket":
-                item.classification = ItemClassification.progression
+            for item in item_pool:
+                if item.name == "S.S. Ticket":
+                    item.classification = ItemClassification.progression
+                    break
             else:
                 item_pool.append(self.new_item("S.S. Ticket", ItemClassification.progression))
-        
+
         # Add Pass
         if self.get_option("add_pass", False):
-            if item.name == "Maglev Pass":
-                item.classification = ItemClassification.progression
+            for item in item_pool:
+                if item.name == "Maglev Pass":
+                    item.classification = ItemClassification.progression
+                    break
             else:
                 item_pool.append(self.new_item("Maglev Pass", ItemClassification.progression))
 
@@ -440,21 +444,25 @@ class Plugin(PluginProtocol):
     def write_patch(self, opened_zipfile: ZipFile):
         import orjson
 
+        rock_smash_cave = {}
+        rock_smash_r13 = {}
+        rock_smash_dreamyard = {}
         if self.get_option("add_cave_connection", False):
-            opened_zipfile.writestr("extra_logic.json", orjson.dumps({
-                "Wellspring Cave 1F - Rock Smash Encounter": self.world.static_encounter["Wellspring Cave 1F - Rock Smash Encounter"].species_id[0],
+            rock_smash_cave = {
+                "Wellspring Cave 1F - Rock Smash Encounter": self.world.static_encounter["Wellspring Cave 1F - Rock Smash Encounter"].species_id[0], 
                 "Challenger's Cave B1F - Rock Smash Encounter": self.world.static_encounter["Challenger's Cave B1F - Rock Smash Encounter"].species_id[0],
-            }))
-
+            }
         if "rocks" in self.get_option("route_13_roadblocks", "wingulls"):
-            opened_zipfile.writestr("extra_logic.json", orjson.dumps({
+            rock_smash_r13 = {
                 "Route 13 - Rock Smash Encounter": self.world.static_encounter["Route 13 - Rock Smash Encounter"].species_id[0],
-            }))
-
+            }
         if self.get_option("dreamyard_basement_rocks", False):
-            opened_zipfile.writestr("extra_logic.json", orjson.dumps({
+            rock_smash_dreamyard = {
                 "Dreamyard Basement - Rock Smash Encounter": self.world.static_encounter["Dreamyard Basement - Rock Smash Encounter"].species_id[0],
-            }))
+            }
+        opened_zipfile.writestr("extra_logic.json", orjson.dumps(
+            rock_smash_cave | rock_smash_r13 | rock_smash_dreamyard
+        ))
 
 
 
