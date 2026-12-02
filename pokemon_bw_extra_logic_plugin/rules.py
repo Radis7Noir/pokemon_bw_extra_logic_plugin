@@ -1,7 +1,7 @@
 from worlds.pokemon_bw import PokemonBWWorld
 from BaseClasses import CollectionState
 from worlds.pokemon_bw.data import ExtendedRule
-from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_strength, dark_cave)
+from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength, dark_cave)
 from .utils import BADGES, GYMS
 
 
@@ -86,13 +86,18 @@ def pinwheel_forest_bridges_rule(state: CollectionState, world: "PokemonBWWorld"
 def pinwheel_forest_twins_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
     return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or state.has("Loot Sack", world.player)
 
-def giant_chasm_trees_enabled(world: "PokemonBWWorld") -> bool:
-    if not world.options.plugin_options.value.get("extra_logic", {}).get("giant_chasm_cut_trees", False):
-        return False
+def giant_chasm_trees_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False):
+        return can_use_cut(state, world)
     return True
 
 def add_cave_connection_enabled(world: "PokemonBWWorld") -> bool:
     if not world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False):
+        return False
+    return True
+
+def dreamyard_basement_rocks_enabled(world: "PokemonBWWorld") -> bool:
+    if not world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_basement_rocks", False):
         return False
     return True
 
@@ -129,7 +134,7 @@ def dreamyard_boulder_north_rule(state: CollectionState, world: "PokemonBWWorld"
     return False
 
 def dreamyard_boulder_south_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if not "north" in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
+    if "north" not in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
         return can_use_strength(state, world)
     return False
 
@@ -138,20 +143,30 @@ def dreamyard_basement_rocks_rule(state: CollectionState, world: "PokemonBWWorld
         return can_use_rock_smash(state, world)
     return True
 
-def route_13_boulder_enabled(world: "PokemonBWWorld") -> bool:
+def route_13_boulder_east_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if "boulder" not in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
-        return False
-    return True
+        return can_use_strength(state, world)
+    return False
+
+def route_13_boulder_west_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if "boulder" in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+        return can_use_strength(state, world)
+    return False
 
 def route_13_rocks_enabled(world: "PokemonBWWorld") -> bool:
     if "rocks" not in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
         return False
     return True
 
-def route_13_wingulls_disabled(world: "PokemonBWWorld") -> bool:
-    if "wingulls" not in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
-        return True
-    return False
+def route_13_rocks_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if "rocks" in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+        return can_use_rock_smash(state, world)
+    return True
+
+def route_13_wingulls_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if "wingulls" in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+        return can_use_surf(state, world)
+    return True
 
 def victory_road_4f_boulder_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if "strength_required" in world.options.plugin_options.value.get("extra_logic", {}).get("victory_road_4f_boulder", "vanilla"):
