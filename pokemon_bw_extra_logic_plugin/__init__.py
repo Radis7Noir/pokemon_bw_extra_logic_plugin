@@ -541,6 +541,12 @@ class Plugin(PluginProtocol):
 
 
         # Cynthia Requirement
+        loaded_file = pkgutil.get_data(__name__, f"files/a057/834")
+        narc_file = self.get_from_narc("a/0/5/7", 834)
+        self.otpp_patch_array(narc_file, loaded_file)
+        loaded_file = pkgutil.get_data(__name__, f"files/a125/417")
+        narc_file = self.get_from_narc("a/1/2/5", 417)
+        self.otpp_patch_array(narc_file, loaded_file)
         cynthia_requirement = self.slot_data.get("cynthia_requirement", [])
         requirement_counts = self.slot_data.get("requirement_counts", {})
         cynthia_gyms = requirement_counts.get("Cynthia Gyms", 0)
@@ -761,7 +767,7 @@ class Plugin(PluginProtocol):
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 834, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)
