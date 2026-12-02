@@ -31,7 +31,7 @@ class Plugin(PluginProtocol):
     def stage_init(cls):
         from worlds.pokemon_bw.data import RegionData, RegionConnectionData, StaticEncounterData
         from worlds.pokemon_bw.data.locations import regions, region_connections
-        from worlds.pokemon_bw.data.locations.ingame_items import other
+        from worlds.pokemon_bw.data.locations.ingame_items import other, overworld_items, hidden_items
         from worlds.pokemon_bw.data.locations.encounters import static
         from worlds.pokemon_bw.data.locations.story_events import table as story_events_table
         from worlds.pokemon_bw.data.trainers.data import table as trainer_table
@@ -320,6 +320,20 @@ class Plugin(PluginProtocol):
                     region_connections.connections.append(connection._replace(
                         rule=can_use_rock_smash
                     ))
+
+
+        if dreamyard_basement_rocks_enabled:
+            for connection in region_connections.connections:
+                if connection.region_1 == "Dreamyard South" and connection.region_2 == "Dreamyard Basement North West":
+                    region_connections.connections.remove(connection)
+                    region_connections.connections.append(connection._replace(
+                        rule=can_use_rock_smash
+                    ))
+
+        if add_cave_connection_enabled:
+            overworld_items.table["Wellspring Cave - 1F north east item"] = overworld_items.table["Wellspring Cave - 1F north east item"]._replace(rule=can_use_rock_smash)
+            hidden_items.table["Wellspring Cave - 1F hidden item #1"] = hidden_items.table["Wellspring Cave - 1F hidden item #1"]._replace(rule=can_use_rock_smash)
+            overworld_items.table["Challenger's Cave - B1F south item"] = overworld_items.table["Challenger's Cave - B1F south item"]._replace(rule=can_use_rock_smash)
 
         static.static["Wellspring Cave 1F - Rock Smash Encounter"] = StaticEncounterData(
             -1, (524, 0), (524, 0), "Wellspring Cave Entrance",
