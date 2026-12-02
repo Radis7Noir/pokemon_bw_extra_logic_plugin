@@ -503,7 +503,7 @@ class Plugin(PluginProtocol):
         loaded_file = pkgutil.get_data(__name__, f"files/a057/865")
         narc_file = self.get_from_narc("a/0/5/7", 865)
         self.otpp_patch_array(narc_file, loaded_file)
-        if self.world.options.modify_logic.is_require_dowsing and self.get_option("force_dowsing_mchn", False):
+        if "Require Dowsing Machine" in self.general_options["modify_logic"] and self.get_option("force_dowsing_mchn", False):
             script_bytes_865 = self.get_from_narc("a/0/5/7", 865)
             script_file_865 = disassemble(script_bytes_865)
             script_0_address = script_file_865.find_label(script_file_865.script_links[0]) + 1
@@ -571,7 +571,7 @@ class Plugin(PluginProtocol):
                 narc_file = self.get_from_narc("a/0/0/8", i)
                 self.otpp_patch_array(narc_file, loaded_file)
             for i in [324, 348, 353]:
-                loaded_file = pkgutil.get_data(__name__, f"files/a125/add_rock_smash/{i:03d}")
+                loaded_file = pkgutil.get_data(__name__, f"files/a125/add_rock_smash/{i:03d}_rock_smash")
                 narc_file = self.get_from_narc("a/1/2/5", i)
                 self.otpp_patch_array(narc_file, loaded_file)
 
@@ -595,11 +595,11 @@ class Plugin(PluginProtocol):
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
             for i in [476, 824]:
-                loaded_file = pkgutil.get_data(__name__, f"files/a057/add_ss_ticket/{i:03d}")
+                loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}_ss_ticket")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)
             for i in [235, 238, 412]:
-                loaded_file = pkgutil.get_data(__name__, f"files/a125/add_ss_ticket/{i:03d}")
+                loaded_file = pkgutil.get_data(__name__, f"files/a125/add_ss_ticket/{i:03d}_ss_ticket")
                 narc_file = self.get_from_narc("a/1/2/5", i)
                 self.otpp_patch_array(narc_file, loaded_file)
 
@@ -658,7 +658,7 @@ class Plugin(PluginProtocol):
 
 
         # Rock Smash Encounters
-        loaded_file = pkgutil.get_data(__name__, f"files/a057/giant_chasm/873")
+        loaded_file = pkgutil.get_data(__name__, f"files/a057/873")
         narc_file = self.get_from_narc("a/0/5/7", 873)
         self.otpp_patch_array(narc_file, loaded_file)
 
@@ -735,7 +735,7 @@ class Plugin(PluginProtocol):
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 824, 864, 866]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 824, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)
@@ -750,14 +750,14 @@ class Plugin(PluginProtocol):
             badge_req = self.get_option("hm_badge_requirement", False)
             no_teaching = self.get_option("hm_without_teaching", False)
             if badge_req and no_teaching:
-                a057_867 = "badge_no_teaching"
+                a057_867 = "_badge_no_teaching"
             elif badge_req:
-                a057_867 = "badge"
+                a057_867 = "_badge"
             elif no_teaching:
-                a057_867 = "vanilla_no_teaching"
+                a057_867 = "_no_teaching"
             else:
-                a057_867 = "vanilla"
-            loaded_file = pkgutil.get_data(__name__, f"files/a057/867_{a057_867}")
+                a057_867 = ""
+            loaded_file = pkgutil.get_data(__name__, f"files/a057/867_vanilla{a057_867}")
             narc_file = self.get_from_narc("a/0/5/7", 867)
             self.otpp_patch_array(narc_file, loaded_file)
 
