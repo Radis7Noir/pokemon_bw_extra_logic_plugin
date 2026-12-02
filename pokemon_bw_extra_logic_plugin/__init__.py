@@ -35,7 +35,7 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.data.locations.encounters import static
         from worlds.pokemon_bw.data.locations.story_events import table as story_events_table
         from worlds.pokemon_bw.data.trainers.data import table as trainer_table
-        from worlds.pokemon_bw.data import AndExtRules as AND
+        from worlds.pokemon_bw.data import AndExtRules as AND, OrExtRules as OR
         from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength,
                                                             can_use_waterfall, can_use_dive, has_liberty_pass,
                                                             can_set_winter, can_set_autumn, can_set_summer,
@@ -48,8 +48,8 @@ class Plugin(PluginProtocol):
                             has_liberty_pass_and_ss_ticket, has_encountered_victini, pinwheel_forest_grunts_rule,
                             pinwheel_forest_bridges_rule, pinwheel_forest_twins_rule, giant_chasm_trees_enabled,
                             add_cave_connection_enabled, cave_connection_rule, add_pass_enabled, add_ss_ticket_enabled,
-                            dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_enabled, dreamyard_basement_rocks_enabled,
-                            route_13_boulder_enabled, route_13_rocks_enabled, victory_road_4f_boulder_rule,
+                            dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_north, dreamyard_basement_rocks_enabled,
+                            route_13_boulder_enabled, route_13_rocks_enabled, route_13_wingulls_disabled, victory_road_4f_boulder_rule,
                             randomized_dark_area_dragonspiral_tower, randomized_dark_area_victory_road, can_set_or_start_winter,
                             can_set_or_start_autumn, can_set_or_start_summer, can_set_or_start_spring,
                             can_set_or_start_other_than_winter, encounter_can_set_or_start_spring,
@@ -152,21 +152,20 @@ class Plugin(PluginProtocol):
             "Dungeon", 155, True, full_map=False, inclusion_rule=None
         )
         for connection in region_connections.connections:
-            if connection.entrance_name == "Pinwheel Forest [blocking grunts]":
+            if connection.region_1 == "Pinwheel Forest South" and connection.region_2 == "Pinwheel Forest West":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(connection._replace(region_2="Pinwheel Forest Center South", 
                                                                           rule=pinwheel_forest_grunts_rule))
-                break
-            if connection.entrance_name == "Pinwheel Forest [blocking shadow triad member]":
+
+            if connection.region_1 == "Pinwheel Forest West" and connection.region_2 == "Pinwheel Forest North":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(
                     connection._replace(region_1="Pinwheel Forest Center North"))
-                break
-            if connection.entrance_name == "Pinwheel Forest [blocking old man]":
+
+            if connection.region_1 == "Pinwheel Forest West" and connection.region_2 == "Pinwheel Forest East":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(
                     connection._replace(region_1="Pinwheel Forest Center North"))
-                break
 
         region_connections.connections.append(RegionConnectionData(
             "Pinwheel Forest Center South", "Pinwheel Forest Center North", "Virtual", (),
@@ -209,11 +208,10 @@ class Plugin(PluginProtocol):
         )
 
         for connection in region_connections.connections:
-            if connection.entrance_name == "Dragonspiral Tower [1F-2F door]":
+            if connection.region_1 == "Dragonspiral Tower 1F" and connection.region_2 == "Dragonspiral Tower 2F":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(connection._replace(region_2="Dragonspiral Tower 2F South Entrance", 
                                                                           rule=randomized_dark_area_dragonspiral_tower))
-                break
 
         region_connections.connections.append(RegionConnectionData(
             "Dragonspiral Tower 2F South Entrance", "Dragonspiral Tower 2F", "Virtual", (),
@@ -234,16 +232,16 @@ class Plugin(PluginProtocol):
         )
 
         for connection in region_connections.connections:
-            if connection.entrance_name == "Victory Road [3F-4F left stairs]":
+            if connection.region_1 == "Victory Road 3F Left Cave South" and connection.region_2 == "Victory Road 4F Left Cave West":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(connection._replace(region_2="Victory Road 4F Left Cave Southwest Entrance", 
                                                                           rule=randomized_dark_area_victory_road))
-                break
-            if connection.entrance_name == "Victory Road 4F Left Cave East [ledge]":
+
+            if connection.region_1 == "Victory Road 4F Left Cave East" and connection.region_2 == "Victory Road 4F Left Cave West":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(connection._replace(region_2="Victory Road 4F Left Cave Southwest Entrance", 
                                                                           rule=randomized_dark_area_victory_road))
-                break
+
 
         region_connections.connections.append(RegionConnectionData(
             "Victory Road 4F Left Cave Southwest Entrance", "Victory Road 4F Left Cave West", "Virtual", (),
@@ -283,31 +281,35 @@ class Plugin(PluginProtocol):
         # Route 13 Boulder
         if route_13_boulder_enabled:
             for connection in region_connections.connections:
-                if connection.entrance_name == "Route 13 North East [blocking strength boulder or over water]":
+                if connection.region_1 == "Route 13 North" and connection.region_2 == "Route 13 North East":
                     region_connections.connections.remove(connection)
-                    region_connections.connections.append(connection._replace(rule=can_use_surf or can_use_strength,
+                    region_connections.connections.append(connection._replace(rule=OR(can_use_surf, can_use_strength),
                                                                               rule_2=can_use_surf))
-                    break
+
+
+        # Route 13 No Wingulls
+        if route_13_wingulls_disabled:
+            for connection in region_connections.connections:
+                if connection.region_1 == "Route 13 North" and connection.region_2 == "Route 13 South":
+                    region_connections.connections.remove(connection)
+                    region_connections.connections.append(connection._replace(rule=None))
 
 
         # Dreamyard Boulder
-        if dreamyard_boulder_enabled:
+        if dreamyard_boulder_north:
             for connection in region_connections.connections:
-                if connection.entrance_name == "Dreamyard South [strength boulder]":
+                if connection.region_1 == "Dreamyard South" and connection.region_2 == "Dreamyard Entrance":
                     region_connections.connections.remove(connection)
                     region_connections.connections.append(connection._replace(rule=None,
-                                                                              rule_2=can_use_strength)
-                                                                            )
-                    break
+                                                                              rule_2=can_use_strength))
 
 
         # Giant Chasm Cut Trees
         if giant_chasm_trees_enabled:
             for connection in region_connections.connections:
-                if connection.entrance_name == "Giant Chasm Crater [center pond]":
+                if connection.region_1 == "Giant Chasm Crater" and connection.region_2 == "Giant Chasm Crater Snow":
                     region_connections.connections.remove(connection)
                     region_connections.connections.append(connection._replace(rule=can_use_cut))
-                    break
 
 
         # Rock Smash Encounters
@@ -735,7 +737,7 @@ class Plugin(PluginProtocol):
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 824, 864]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)
