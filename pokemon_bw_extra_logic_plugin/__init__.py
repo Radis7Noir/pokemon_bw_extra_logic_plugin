@@ -433,17 +433,18 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.data.pokemon.movesets_tm_hm import table as moveset_table
         from .utils import TOWN_LIST, DEFAULT_STARTING_TOWN, ALL_DARK_AREAS, DEFAULT_DARK_AREAS
 
-        # HMs
+
         self.world.rock_smash_species = set(name for name, data in moveset_table.items() if "TM94" in data.tm_hm_moves)
+
         self.world.hm_badge_requirement = self.get_option("hm_badge_requirement", False)
+        self.slot_data["hm_badge_requirement"] = self.world.hm_badge_requirement
+
         self.world.hm_without_teaching = self.get_option("hm_without_teaching", False)
+        self.slot_data["hm_without_teaching"] = self.world.hm_without_teaching
 
-
-        # Force Dowsing Machine
         self.world.force_dowsing_mchn = self.get_option("force_dowsing_mchn", False)
+        self.slot_data["force_dowsing_mchn"] = self.world.force_dowsing_mchn
 
-
-        # Randomize Starting Town
         blacklist: list[str] = self.get_option("starting_town_blacklist", [], list, support_weighting=False)
         if self.get_option("randomize_starting_town", False):
             pool = [t for t in TOWN_LIST if t not in blacklist]
@@ -458,8 +459,6 @@ class Plugin(PluginProtocol):
         self.world.starting_town = starting_town
         self.slot_data["starting_town"] = starting_town
 
-
-        # Cynthia Requirement
         cynthia_requirement: list[str] = self.get_option("cynthia_requirement", [], list, support_weighting=False)
         self.slot_data["cynthia_requirement"] = cynthia_requirement
         requirement_counts = self.get_option("requirement_counts", {}, dict, support_weighting=False)
@@ -468,29 +467,46 @@ class Plugin(PluginProtocol):
         self.world.cynthia_badges = requirement_counts.get("Cynthia Badges", 0) if "Badges" in cynthia_requirement else 0
         self.world.cynthia_requirement = cynthia_requirement
 
-        # Dark Areas
-        dark_areas_list: list[str] = self.get_option("dark_areas", DEFAULT_DARK_AREAS, list, support_weighting=False).copy()
-        
+        dark_areas_list: list[str] = self.get_option("dark_areas", DEFAULT_DARK_AREAS, list, support_weighting=False).copy()        
         if "_All" in dark_areas_list:
             dark_areas_list = ALL_DARK_AREAS
         elif "_Random" in dark_areas_list:
             for area in ALL_DARK_AREAS:
                 if area not in dark_areas_list and self.random.random() < 0.5:
                     dark_areas_list.append(area)
-
         self.world.dark_areas = dark_areas_list
         self.slot_data["dark_areas"] = dark_areas_list
 
-
-        # add_item
         self.world.add_ss_ticket = self.get_option("add_ss_ticket", False)
+        self.slot_data["add_ss_ticket"] = self.world.add_ss_ticket
+
         self.world.add_pass = self.get_option("add_pass", False)
+        self.slot_data["add_pass"] = self.world.add_pass
 
-
-        # Roadblocks
         self.world.add_cave_connection = self.get_option("add_cave_connection", False)
+        self.slot_data["add_cave_connection"] = self.world.add_cave_connection
+
+        self.world.dragonspiral_tower_extra_boulder = self.get_option("dragonspiral_tower_extra_boulder", False)
+        self.slot_data["dragonspiral_tower_extra_boulder"] = self.world.dragonspiral_tower_extra_boulder
+
+        self.world.dreamyard_boulder = self.get_option("dreamyard_boulder", "south")
+        self.slot_data["dreamyard_boulder"] = self.world.dreamyard_boulder
+
+        self.world.dreamyard_basement_rocks = self.get_option("dreamyard_basement_rocks", False)
+        self.slot_data["dreamyard_basement_rocks"] = self.world.dreamyard_basement_rocks
+
+        self.world.giant_chasm_cut_trees = self.get_option("giant_chasm_cut_trees", False)
+        self.slot_data["giant_chasm_cut_trees"] = self.world.giant_chasm_cut_trees
+
         self.world.pinwheel_forest_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
+        self.slot_data["pinwheel_forest_access"] = self.world.pinwheel_forest_access
+
         self.world.route_13_roadblocks = self.get_option("route_13_roadblocks", "wingulls")
+        self.slot_data["route_13_roadblocks"] = self.world.route_13_roadblocks
+
+        self.world.victory_road_4f_boulder = self.get_option("victory_road_4f_boulder", "vanilla")
+        self.slot_data["victory_road_4f_boulder"] = self.world.victory_road_4f_boulder
+
 
 
     def write_patch(self, opened_zipfile: ZipFile):
@@ -574,8 +590,8 @@ class Plugin(PluginProtocol):
             # Options
             ov_21 = self.get_overlay(21)
             ov_21[0x036f8:0x036fa] = b'\xc0\x46'  # Makes the water interactable without a Pokémon that knows Surf
-            badge_req = self.get_option("hm_badge_requirement", False)
-            no_teaching = self.get_option("hm_without_teaching", False)
+            badge_req = self.slot_data.get("hm_badge_requirement", False)
+            no_teaching = self.slot_data.get("hm_without_teaching", False)
             if badge_req and no_teaching:
                 a057_867 = "_badge_no_teaching"
             elif badge_req:
@@ -588,12 +604,12 @@ class Plugin(PluginProtocol):
             narc_file = self.get_from_narc("a/0/5/7", 867)
             self.otpp_patch_array(narc_file, loaded_file)
 
-            if self.get_option("add_ss_ticket", False):
+            if self.slot_data.get("add_ss_ticket", False):
                 loaded_file = pkgutil.get_data(__name__, "files/a057/470_ss_ticket")
                 narc_file = self.get_from_narc("a/0/5/7", 470)
                 self.otpp_patch_array(narc_file, loaded_file)
 
-            pinwheel_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
+            pinwheel_access = self.slot_data.get("pinwheel_forest_access", "loot_sack_or_lenora")
             if "cut" in pinwheel_access or "lenora" not in pinwheel_access:
                 a057_38 = "loot_sack"
             else:
@@ -622,7 +638,8 @@ class Plugin(PluginProtocol):
         loaded_file = pkgutil.get_data(__name__, f"files/a057/865")
         narc_file = self.get_from_narc("a/0/5/7", 865)
         self.otpp_patch_array(narc_file, loaded_file)
-        if "Require Dowsing Machine" in self.general_options["modify_logic"] and self.get_option("force_dowsing_mchn", False):
+        force_dowsing_mchn = self.slot_data.get("force_dowsing_mchn", False)
+        if "Require Dowsing Machine" in self.general_options["modify_logic"] and force_dowsing_mchn:
             script_bytes_865 = self.get_from_narc("a/0/5/7", 865)
             script_file_865 = disassemble(script_bytes_865)
             script_0_address = script_file_865.find_label(script_file_865.script_links[0]) + 1
@@ -690,7 +707,8 @@ class Plugin(PluginProtocol):
 
 
         # Add Cave Connection
-        if self.get_option("add_cave_connection", False):
+        add_cave_connection = self.slot_data.get("add_cave_connection", False)
+        if add_cave_connection:
             for i in [70, 356, 363]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a008/add_rock_smash/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/8", i)
@@ -702,7 +720,8 @@ class Plugin(PluginProtocol):
 
 
         # Add Pass
-        if self.get_option("add_pass", False):
+        add_pass = self.slot_data.get("add_pass", False)
+        if add_pass:
             for i in [188, 190, 191, 193]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a008/add_pass/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/8", i)
@@ -714,7 +733,8 @@ class Plugin(PluginProtocol):
 
 
         # Add S.S. Ticket
-        if self.get_option("add_ss_ticket", False):
+        add_ss_ticket = self.slot_data.get("add_ss_ticket", False)
+        if add_ss_ticket:
             for i in [243, 246, 451]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/add_ss_ticket/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
@@ -730,14 +750,15 @@ class Plugin(PluginProtocol):
 
 
         # Dragonspiral Tower Extra Boulder
-        if self.get_option("dragonspiral_tower_extra_boulder", False):
+        dragonspiral_tower_extra_boulder = self.slot_data.get("dragonspiral_tower_extra_boulder", False)
+        if dragonspiral_tower_extra_boulder:
             loaded_file = pkgutil.get_data(__name__, f"files/a125/strength_boulders/208")
             narc_file = self.get_from_narc("a/1/2/5", 208)
             self.otpp_patch_array(narc_file, loaded_file)
 
 
         # Dreamyard Boulder
-        dreamyard_boulder = self.get_option("dreamyard_boulder", "south")
+        dreamyard_boulder = self.slot_data.get("dreamyard_boulder", "south")
         if "north" in dreamyard_boulder:
             loaded_file = pkgutil.get_data(__name__, f"files/a125/strength_boulders/152")
             narc_file = self.get_from_narc("a/1/2/5", 152)
@@ -745,21 +766,23 @@ class Plugin(PluginProtocol):
 
 
         # Dreamyard Basement Rocks
-        if self.get_option("dreamyard_basement_rocks", False):
+        dreamyard_basement_rocks = self.slot_data.get("dreamyard_basement_rocks", False)
+        if dreamyard_basement_rocks:
             loaded_file = pkgutil.get_data(__name__, f"files/a125/add_rock_smash/153_rock_smash")
             narc_file = self.get_from_narc("a/1/2/5", 153)
             self.otpp_patch_array(narc_file, loaded_file)
 
 
         # Giant Chasm Cut Trees
-        if self.get_option("giant_chasm_cut_trees", False):
+        giant_chasm_cut_trees = self.slot_data.get("giant_chasm_cut_trees", False)
+        if giant_chasm_cut_trees:
             loaded_file = pkgutil.get_data(__name__, f"files/a125/giant_chasm/232_cut_trees")
             narc_file = self.get_from_narc("a/1/2/5", 232)
             self.otpp_patch_array(narc_file, loaded_file)
 
 
         # Route 13 Roadblocks
-        route_13_roadblocks = self.get_option("route_13_roadblocks", "wingulls")
+        route_13_roadblocks = self.slot_data.get("route_13_roadblocks", "wingulls")
         roadblock_1 = ""
         roadblock_2 = ""
         roadblock_3 = ""
@@ -775,7 +798,7 @@ class Plugin(PluginProtocol):
 
 
         # Victory Road 4F Boulder
-        victory_road_boulder = self.get_option("victory_road_4f_boulder", "vanilla")
+        victory_road_boulder = self.slot_data.get("victory_road_4f_boulder", "vanilla")
         if "strength_required" in victory_road_boulder:
             loaded_file = pkgutil.get_data(__name__, f"files/a125/strength_boulders/224")
             narc_file = self.get_from_narc("a/1/2/5", 224)
@@ -783,9 +806,9 @@ class Plugin(PluginProtocol):
 
 
         # Rock Smash Encounters
-        cave_connection = self.get_option("add_cave_connection", False)
-        dreamyard_rocks = self.get_option("dreamyard_basement_rocks", False)
-        route_13_rocks = "rocks" in self.get_option("route_13_roadblocks", "wingulls")
+        cave_connection = self.slot_data.get("add_cave_connection", False)
+        dreamyard_rocks = self.slot_data.get("dreamyard_basement_rocks", False)
+        route_13_rocks = "rocks" in self.slot_data.get("route_13_roadblocks", "wingulls")
         well_rocks = 524
         chall_rocks = 525
         dyard_rocks = 557

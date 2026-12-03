@@ -87,17 +87,17 @@ def pinwheel_forest_twins_rule(state: CollectionState, world: "PokemonBWWorld") 
     return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or state.has("Loot Sack", world.player)
 
 def giant_chasm_trees_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if world.options.plugin_options.value.get("extra_logic", {}).get("giant_chasm_cut_trees", False):
+    if world.giant_chasm_cut_trees:
         return can_use_cut(state, world)
     return True
 
 def add_cave_connection_enabled(world: "PokemonBWWorld") -> bool:
-    if not world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False):
+    if not world.add_cave_connection:
         return False
     return True
 
 def dreamyard_basement_rocks_enabled(world: "PokemonBWWorld") -> bool:
-    if not world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_basement_rocks", False):
+    if not world.dreamyard_basement_rocks:
         return False
     return True
 
@@ -109,67 +109,67 @@ def cave_connection_rule(state: CollectionState, world: "PokemonBWWorld") -> boo
     return True
 
 def cave_connection_item_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if world.options.plugin_options.value.get("extra_logic", {}).get("add_cave_connection", False):
+    if world.add_cave_connection:
         return can_use_rock_smash(state, world)
     return True
 
 def add_pass_enabled(world: "PokemonBWWorld") -> bool:
-    if not world.options.plugin_options.value.get("extra_logic", {}).get("add_pass", False):
+    if not world.add_pass:
         return False
     return True
 
 def add_ss_ticket_enabled(world: "PokemonBWWorld") -> bool:
-    if not world.options.plugin_options.value.get("extra_logic", {}).get("add_ss_ticket", False):
+    if not world.add_ss_ticket:
         return False
     return True
 
 def dragonspiral_tower_2f_boulder_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if world.options.plugin_options.value.get("extra_logic", {}).get("dragonspiral_tower_extra_boulder", False):
+    if world.dragonspiral_tower_extra_boulder:
         return can_use_strength(state, world)
     return True
 
 def dreamyard_boulder_north_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "north" in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
+    if "north" in world.dreamyard_boulder:
         return can_use_strength(state, world)
     return False
 
 def dreamyard_boulder_south_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "north" not in  world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_boulder", "south"):
+    if "north" not in world.dreamyard_boulder:
         return can_use_strength(state, world)
     return False
 
 def dreamyard_basement_rocks_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if world.options.plugin_options.value.get("extra_logic", {}).get("dreamyard_basement_rocks", False):
+    if world.dreamyard_basement_rocks:
         return can_use_rock_smash(state, world)
     return True
 
 def route_13_boulder_east_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "boulder" not in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+    if "boulder" not in world.route_13_roadblocks:
         return can_use_strength(state, world)
     return False
 
 def route_13_boulder_west_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "boulder" in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+    if "boulder" in world.route_13_roadblocks:
         return can_use_strength(state, world)
     return False
 
 def route_13_rocks_enabled(world: "PokemonBWWorld") -> bool:
-    if "rocks" not in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+    if "rocks" not in world.route_13_roadblocks:
         return False
     return True
 
 def route_13_rocks_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "rocks" in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+    if "rocks" in world.route_13_roadblocks:
         return can_use_rock_smash(state, world)
     return True
 
 def route_13_wingulls_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "wingulls" in world.options.plugin_options.value.get("extra_logic", {}).get("route_13_roadblocks", "wingulls"):
+    if "wingulls" in world.route_13_roadblocks:
         return can_use_surf(state, world)
     return True
 
 def victory_road_4f_boulder_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
-    if "strength_required" in world.options.plugin_options.value.get("extra_logic", {}).get("victory_road_4f_boulder", "vanilla"):
+    if "strength_required" in world.victory_road_4f_boulder:
         return can_use_strength(state, world)
     return True
 
