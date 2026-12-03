@@ -523,32 +523,99 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.patch.script_editing import disassemble, assemble, Line
         from .utils import DEFAULT_STARTING_TOWN, STARTING_HOUSES, EXTRA_EXITS, DARK_AREA_ZONES, set_warp_target
 
-        # Starting Town
-        starting_town = self.slot_data.get("starting_town", DEFAULT_STARTING_TOWN)
+        # QoL Plugin Compatibility
+        if not any(p.name == "Pokemon BW QoL Plugin" for p in self.all_plugins):
 
-        if starting_town != DEFAULT_STARTING_TOWN:
-            nuvema_house = STARTING_HOUSES[DEFAULT_STARTING_TOWN]  # n
-            target_house = STARTING_HOUSES[starting_town]          # t
+            script_bytes_866 = self.get_from_narc("a/0/5/7", 866)
+            script_file_866 = disassemble(script_bytes_866)
 
-            n_out_zone, n_out_warp, n_in_zone, n_in_warp = nuvema_house
-            t_out_zone, t_out_warp, t_in_zone, t_in_warp = target_house
+            script_0_label = script_file_866.script_links[0]
+            script_0_address = script_file_866.find_label(script_0_label)
+            flags_routine_label = script_file_866.lines[script_0_address + 1].parts[1]
+            flags_routine_address = script_file_866.find_label(flags_routine_label)
+            insert_address = flags_routine_address
+            while script_file_866.lines[insert_address].parts[0] != "VMReturn":
+                insert_address += 1
+            script_file_866.lines[insert_address:insert_address] = [
+                Line("command", ["WorkSetConst", 0x407B, 3]),
+                Line("command", ["WorkSetConst", 0x407A, 2]),
+                Line("command", ["FlagSet", 508]),
+                Line("command", ["FlagSet", 511]),
+                Line("command", ["FlagSet", 514]),
+                Line("command", ["FlagSet", 515]),
+                Line("command", ["FlagSet", 521]),
+                Line("command", ["FlagSet", 520]),
+                Line("command", ["FlagSet", 522]),
+                Line("command", ["FlagSet", 638]),
+                Line("command", ["FlagSet", 898]),
+                Line("command", ["FlagReset", 523]),
+                Line("command", ["FlagReset", 524]),
+                Line("command", ["FlagReset", 525]),
+                Line("command", ["FlagReset", 528]),
+                Line("command", ["FlagReset", 2436]),
+                Line("command", ["FlagSet", 574]),
+                Line("command", ["FlagSet", 635]),
+                Line("command", ["FlagReset", 675]),
+                Line("command", ["FlagSet", 561]),
+                Line("command", ["WorkSetConst", 0x40E7, 1]),
+            ]
+            script_bytes_866[:] = assemble(script_file_866)
 
-            zones = {}
-            for z in (n_out_zone, n_in_zone, t_out_zone, t_in_zone):
-                zones[z] = self.get_from_narc("a/1/2/5", z)
+            # Required
+            for i in [21, 67, 112, 163, 271, 280, 283, 349, 353, 356, 385, 428, 429, 435]:
+                loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
+                narc_file = self.get_from_narc("a/0/0/3", i)
+                self.otpp_patch_array(narc_file, loaded_file)
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
+                loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
+                narc_file = self.get_from_narc("a/0/5/7", i)
+                self.otpp_patch_array(narc_file, loaded_file)
 
-            # Nuvema house front door
-            set_warp_target(zones[n_out_zone], n_out_warp, t_in_zone, t_in_warp)
+            # Options
+            ov_21 = self.get_overlay(21)
+            ov_21[0x036f8:0x036fa] = b'\xc0\x46'  # Makes the water interactable without a Pokémon that knows Surf
+            badge_req = self.get_option("hm_badge_requirement", False)
+            no_teaching = self.get_option("hm_without_teaching", False)
+            if badge_req and no_teaching:
+                a057_867 = "_badge_no_teaching"
+            elif badge_req:
+                a057_867 = "_badge"
+            elif no_teaching:
+                a057_867 = "_no_teaching"
+            else:
+                a057_867 = ""
+            loaded_file = pkgutil.get_data(__name__, f"files/a057/867_vanilla{a057_867}")
+            narc_file = self.get_from_narc("a/0/5/7", 867)
+            self.otpp_patch_array(narc_file, loaded_file)
 
-            # Player's house exit
-            set_warp_target(zones[n_in_zone], n_in_warp, t_out_zone, t_out_warp)
+            if self.get_option("add_ss_ticket", False):
+                loaded_file = pkgutil.get_data(__name__, "files/a057/470_ss_ticket")
+                narc_file = self.get_from_narc("a/0/5/7", 470)
+                self.otpp_patch_array(narc_file, loaded_file)
 
-            # Target house front door
-            set_warp_target(zones[t_out_zone], t_out_warp, n_in_zone, n_in_warp)
+            pinwheel_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
+            if "cut" in pinwheel_access or "lenora" not in pinwheel_access:
+                a057_38 = "loot_sack"
+            else:
+                a057_38 = "lenora"
+            loaded_file = pkgutil.get_data(__name__, f"files/a057/038_{a057_38}")
+            narc_file = self.get_from_narc("a/0/5/7", 38)
+            self.otpp_patch_array(narc_file, loaded_file)
+            if "cut" in pinwheel_access:
+                a125_155 = "cut_trees"
+            else:
+                a125_155 = "vanilla"
+            loaded_file = pkgutil.get_data(__name__, f"files/a125/pinwheel_forest/155_{a125_155}")
+            narc_file = self.get_from_narc("a/1/2/5", 155)
+            self.otpp_patch_array(narc_file, loaded_file)
 
-            # Target house exit(s)
-            for warps in (t_in_warp,) + EXTRA_EXITS.get(starting_town, ()):
-                set_warp_target(zones[t_in_zone], warps, n_out_zone, n_out_warp)
+
+         # Always On
+        for i in [16, 28, 62, 317, 321, 389, 397]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a125/{i:03d}")
+            narc_file = self.get_from_narc("a/1/2/5", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+
 
 
         # Force Dowsing MCHN
@@ -735,7 +802,7 @@ class Plugin(PluginProtocol):
         script_bytes_873 = self.get_from_narc("a/0/5/7", 873)
         script_file_873 = disassemble(script_bytes_873)
         new_lines = [
-            Line("label", ["scr13"]),
+            Line("label", ["lbl_rock_smash_encounters"]),
             Line("command", ["WorkCmpConst", 0x8000, 1]),
             Line("command", ["VMJumpIf", 1, "lbl_r13_rocks"]),
             Line("command", ["WorkCmpConst", 0x8000, 2]),
@@ -759,100 +826,37 @@ class Plugin(PluginProtocol):
             Line("label", ["lbl_no_rocks"]),
             Line("command", ["VMReturn", ]),
         ]
-        script_file_873.script_links[13] = "scr13"
+        script_file_873.script_links[13] = "lbl_rock_smash_encounters"
         script_file_873.lines.extend(new_lines)
         script_bytes_873[:] = assemble(script_file_873)
 
 
-        # QoL Plugin Compatibility
-        if not any(p.name == "Pokemon BW QoL Plugin" for p in self.all_plugins):
+        # Starting Town
+        starting_town = self.slot_data.get("starting_town", DEFAULT_STARTING_TOWN)
 
-            script_bytes_866 = self.get_from_narc("a/0/5/7", 866)
-            script_file_866 = disassemble(script_bytes_866)
+        if starting_town != DEFAULT_STARTING_TOWN:
+            nuvema_house = STARTING_HOUSES[DEFAULT_STARTING_TOWN]  # n
+            target_house = STARTING_HOUSES[starting_town]          # t
 
-            script_0_label = script_file_866.script_links[0]
-            script_0_address = script_file_866.find_label(script_0_label)
-            flags_routine_label = script_file_866.lines[script_0_address + 1].parts[1]
-            flags_routine_address = script_file_866.find_label(flags_routine_label)
-            insert_address = flags_routine_address
-            while script_file_866.lines[insert_address].parts[0] != "VMReturn":
-                insert_address += 1
-            script_file_866.lines[insert_address:insert_address] = [
-                Line("command", ["WorkSetConst", 0x407B, 3]),
-                Line("command", ["WorkSetConst", 0x407A, 2]),
-                Line("command", ["FlagSet", 508]),
-                Line("command", ["FlagSet", 511]),
-                Line("command", ["FlagSet", 514]),
-                Line("command", ["FlagSet", 515]),
-                Line("command", ["FlagSet", 521]),
-                Line("command", ["FlagSet", 520]),
-                Line("command", ["FlagSet", 522]),
-                Line("command", ["FlagSet", 638]),
-                Line("command", ["FlagSet", 898]),
-                Line("command", ["FlagReset", 523]),
-                Line("command", ["FlagReset", 524]),
-                Line("command", ["FlagReset", 525]),
-                Line("command", ["FlagReset", 528]),
-                Line("command", ["FlagReset", 2436]),
-                Line("command", ["FlagSet", 574]),
-                Line("command", ["FlagSet", 635]),
-                Line("command", ["FlagReset", 675]),
-                Line("command", ["FlagSet", 561]),
-                Line("command", ["WorkSetConst", 0x40E7, 1]),
-            ]
-            script_bytes_866[:] = assemble(script_file_866)
+            n_out_zone, n_out_warp, n_in_zone, n_in_warp = nuvema_house
+            t_out_zone, t_out_warp, t_in_zone, t_in_warp = target_house
 
-            # Required
-            for i in [21, 67, 112, 163, 271, 280, 283, 349, 353, 356, 385, 428, 429, 435]:
-                loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
-                narc_file = self.get_from_narc("a/0/0/3", i)
-                self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
-                loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
-                narc_file = self.get_from_narc("a/0/5/7", i)
-                self.otpp_patch_array(narc_file, loaded_file)
-            for i in [16, 62, 317, 321, 397]:
-                loaded_file = pkgutil.get_data(__name__, f"files/a125/{i:03d}")
-                narc_file = self.get_from_narc("a/1/2/5", i)
-                self.otpp_patch_array(narc_file, loaded_file)
+            zones = {}
+            for z in (n_out_zone, n_in_zone, t_out_zone, t_in_zone):
+                zones[z] = self.get_from_narc("a/1/2/5", z)
 
-            # Options
-            ov_21 = self.get_overlay(21)
-            ov_21[0x036f8:0x036fa] = b'\xc0\x46'  # Makes the water interactable without a Pokémon that knows Surf
-            badge_req = self.get_option("hm_badge_requirement", False)
-            no_teaching = self.get_option("hm_without_teaching", False)
-            if badge_req and no_teaching:
-                a057_867 = "_badge_no_teaching"
-            elif badge_req:
-                a057_867 = "_badge"
-            elif no_teaching:
-                a057_867 = "_no_teaching"
-            else:
-                a057_867 = ""
-            loaded_file = pkgutil.get_data(__name__, f"files/a057/867_vanilla{a057_867}")
-            narc_file = self.get_from_narc("a/0/5/7", 867)
-            self.otpp_patch_array(narc_file, loaded_file)
+            # Nuvema house front door
+            set_warp_target(zones[n_out_zone], n_out_warp, t_in_zone, t_in_warp)
 
-            pinwheel_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
-            if "cut" in pinwheel_access or "lenora" not in pinwheel_access:
-                a057_38 = "loot_sack"
-            else:
-                a057_38 = "lenora"
-            loaded_file = pkgutil.get_data(__name__, f"files/a057/038_{a057_38}")
-            narc_file = self.get_from_narc("a/0/5/7", 38)
-            self.otpp_patch_array(narc_file, loaded_file)
-            if "cut" in pinwheel_access:
-                a125_155 = "cut_trees"
-            else:
-                a125_155 = "vanilla"
-            loaded_file = pkgutil.get_data(__name__, f"files/a125/pinwheel_forest/155_{a125_155}")
-            narc_file = self.get_from_narc("a/1/2/5", 155)
-            self.otpp_patch_array(narc_file, loaded_file)
+            # Player's house exit
+            set_warp_target(zones[n_in_zone], n_in_warp, t_out_zone, t_out_warp)
 
-            if self.get_option("add_ss_ticket", False):
-                loaded_file = pkgutil.get_data(__name__, f"files/a057/470_ss_ticket")
-                narc_file = self.get_from_narc("a/0/5/7", 470)
-                self.otpp_patch_array(narc_file, loaded_file)
+            # Target house front door
+            set_warp_target(zones[t_out_zone], t_out_warp, n_in_zone, n_in_warp)
+
+            # Target house exit(s)
+            for warps in (t_in_warp,) + EXTRA_EXITS.get(starting_town, ()):
+                set_warp_target(zones[t_in_zone], warps, n_out_zone, n_out_warp)
 
 
 
