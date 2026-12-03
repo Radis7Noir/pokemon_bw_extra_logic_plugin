@@ -42,19 +42,19 @@ class Plugin(PluginProtocol):
                                                             can_set_spring, can_set_other_than_winter,
                                                             encounter_can_set_spring, encounter_can_set_summer,
                                                             encounter_can_set_autumn, encounter_can_set_winter)
-        from .utils import TOWN_LIST
+        from .utils import TOWN_LIST, HOUSES_CONNECTIONS, STARTING_HOUSES
         from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
                             waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
                             has_liberty_pass_and_ss_ticket, has_encountered_victini, pinwheel_forest_grunts_rule,
                             pinwheel_forest_bridges_rule, pinwheel_forest_twins_rule, giant_chasm_trees_rule,
-                            add_cave_connection_enabled, cave_connection_rule, cave_connection_item_rule, add_pass_enabled, add_ss_ticket_enabled,
-                            dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_north_rule, dreamyard_boulder_south_rule,
-                            dreamyard_basement_rocks_rule, dreamyard_basement_rocks_enabled, route_13_rocks_rule,
-                            route_13_boulder_west_rule, route_13_boulder_east_rule, route_13_rocks_enabled, route_13_wingulls_rule, victory_road_4f_boulder_rule,
-                            randomized_dark_area_dragonspiral_tower, randomized_dark_area_victory_road, can_set_or_start_winter,
-                            can_set_or_start_autumn, can_set_or_start_summer, can_set_or_start_spring,
-                            can_set_or_start_other_than_winter, encounter_can_set_or_start_spring,
-                            encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
+                            add_cave_connection_enabled, cave_connection_rule, cave_connection_item_rule, add_pass_enabled,
+                            add_ss_ticket_enabled, dragonspiral_tower_2f_boulder_rule, dreamyard_boulder_north_rule,
+                            dreamyard_boulder_south_rule, dreamyard_basement_rocks_rule, dreamyard_basement_rocks_enabled,
+                            route_13_rocks_rule, route_13_boulder_west_rule, route_13_boulder_east_rule, route_13_rocks_enabled,
+                            route_13_wingulls_rule, victory_road_4f_boulder_rule, randomized_dark_area_dragonspiral_tower,
+                            randomized_dark_area_victory_road, can_set_or_start_winter, can_set_or_start_autumn,
+                            can_set_or_start_summer, can_set_or_start_spring, can_set_or_start_other_than_winter,
+                            encounter_can_set_or_start_spring, encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
                             encounter_can_set_or_start_winter)
 
         # Always On
@@ -97,6 +97,31 @@ class Plugin(PluginProtocol):
                 "Player's House", town, "Door",
                 (0, warp_id),
                 town + " [starting town entrance]",
+                fixed=True,
+                inclusion_rule=get_starting_town_inclusion_rule(town)
+            ))
+
+        def get_relocated_house_town_inclusion_rule(t: str) -> "Callable[[PokemonBWWorld], bool]":
+            return lambda world: world.starting_town != t
+
+        for town, house in HOUSES_CONNECTIONS.items():
+            if town == "Nuvema Town":
+                continue
+            for connection in region_connections.connections:
+                if connection.region_1 == town and connection.region_2 == house:
+                    region_connections.connections.remove(connection)
+                    region_connections.connections.append(connection._replace(
+                        inclusion_rule=get_relocated_house_town_inclusion_rule(town)
+                    ))
+                    break
+
+        for town, house in HOUSES_CONNECTIONS.items():
+            if town == "Nuvema Town":
+                continue
+            region_connections.connections.append(RegionConnectionData(
+                "Nuvema Town", house, "Door",
+                (0, (1, 0, 2) if town == "Mistralton City" else STARTING_HOUSES[town][3]),
+                house + " [re-located house entrance]",
                 fixed=True,
                 inclusion_rule=get_starting_town_inclusion_rule(town)
             ))
@@ -157,6 +182,7 @@ class Plugin(PluginProtocol):
         regions.region_list["Pinwheel Forest Center North"] = RegionData(
             "Dungeon", 155, True, full_map=False, inclusion_rule=None
         )
+
         for connection in region_connections.connections:
             if connection.region_1 == "Pinwheel Forest South" and connection.region_2 == "Pinwheel Forest West":
                 region_connections.connections.remove(connection)
@@ -535,8 +561,8 @@ class Plugin(PluginProtocol):
             script_0_address = script_file_865.find_label(script_file_865.script_links[0]) + 1
             while (line := script_file_865.lines[script_0_address].parts)[0] != "VMReturn":
                 script_0_address += 1
-                if line.parts[0] == "WorkCmpConst" and line.parts[1] == 0x8020 and line.parts[2] == 0:
-                    line.parts[2] = 1
+                if line[0] == "WorkCmpConst" and line[1] == 0x8020 and line[2] == 0:
+                    line[2] = 1
             script_bytes_865[:] = assemble(script_file_865)
 
 
@@ -561,22 +587,22 @@ class Plugin(PluginProtocol):
                 script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
                 while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
                     script_8_address += 1
-                    if line.parts[0] == "WorkCmpConst" and line.parts[1] == 0x8020 and line.parts[2] == 0:
-                        line.parts[2] = cynthia_badges
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8020 and line[2] == 0:
+                        line[2] = cynthia_badges
 
             if "Gyms" in cynthia_requirement:
                 script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
                 while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
                     script_8_address += 1
-                    if line.parts[0] == "WorkCmpConst" and line.parts[1] == 0x8021 and line.parts[2] == 0:
-                        line.parts[2] = cynthia_gyms
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 0:
+                        line[2] = cynthia_gyms
 
             if is_cynthia_post_ghetsis:
                 script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
                 while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
                     script_8_address += 1
-                    if line.parts[0] == "WorkCmpConst" and line.parts[1] == 0x8023 and line.parts[2] == 0:
-                        line.parts[2] = 1
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8023 and line[2] == 0:
+                        line[2] = 1
 
             script_bytes_834[:] = assemble(script_file_834)
 
@@ -690,38 +716,52 @@ class Plugin(PluginProtocol):
 
 
         # Rock Smash Encounters
-        loaded_file = pkgutil.get_data(__name__, f"files/a057/873")
-        narc_file = self.get_from_narc("a/0/5/7", 873)
-        self.otpp_patch_array(narc_file, loaded_file)
-
         cave_connection = self.get_option("add_cave_connection", False)
         dreamyard_rocks = self.get_option("dreamyard_basement_rocks", False)
         route_13_rocks = "rocks" in self.get_option("route_13_roadblocks", "wingulls")
+        well_rocks = 524
+        chall_rocks = 525
+        dyard_rocks = 557
+        r13_rocks = 558
+        patch_data: dict[str, ...] = orjson.loads(self.patch_instance.files.get("extra_logic.json", b'{}'))
+        if cave_connection:
+            well_rocks = patch_data["Wellspring Cave 1F - Rock Smash Encounter"]
+            chall_rocks = patch_data["Challenger's Cave B1F - Rock Smash Encounter"]
+        if dreamyard_rocks:
+            dyard_rocks = patch_data["Dreamyard Basement - Rock Smash Encounter"]
+        if route_13_rocks:
+            r13_rocks = patch_data["Route 13 - Rock Smash Encounter"]
 
-        if cave_connection or dreamyard_rocks or route_13_rocks:
-            patch_data: dict[str, ...] = orjson.loads(self.patch_instance.files.get("extra_logic.json", b'{}'))
-            script_bytes_873 = self.get_from_narc("a/0/5/7", 873)
-            script_file_873 = disassemble(script_bytes_873)
-            script_13_address = script_file_873.find_label(script_file_873.script_links[13]) + 1
-            while (line := script_file_873.lines[script_13_address].parts)[0] != "VMReturn":
-                script_13_address += 1
-
-                if cave_connection:
-                    if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 524:
-                        line.parts[2] = patch_data["Wellspring Cave 1F - Rock Smash Encounter"]
-                    if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 525:
-                        line.parts[2] = patch_data["Challenger's Cave B1F - Rock Smash Encounter"]
-
-                if dreamyard_rocks:
-                    if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 557:
-                        line.parts[2] = patch_data["Dreamyard Basement - Rock Smash Encounter"]
-
-                if route_13_rocks:
-                    if line.parts[0] == "WorkSetConst" and line.parts[1] == 0x8012 and line.parts[2] == 558:
-                        line.parts[2] = patch_data["Route 13 - Rock Smash Encounter"]
-
-            script_bytes_873[:] = assemble(script_file_873)
-
+        script_bytes_873 = self.get_from_narc("a/0/5/7", 873)
+        script_file_873 = disassemble(script_bytes_873)
+        new_lines = [
+            Line("label", ["scr13"]),
+            Line("command", ["WorkCmpConst", 0x8000, 1]),
+            Line("command", ["VMJumpIf", 1, "lbl_r13_rocks"]),
+            Line("command", ["WorkCmpConst", 0x8000, 2]),
+            Line("command", ["VMJumpIf", 1, "lbl_well_rocks"]),
+            Line("command", ["WorkCmpConst", 0x8000, 3]),
+            Line("command", ["VMJumpIf", 1, "lbl_chall_rocks"]),
+            Line("command", ["WorkSetConst", 0x8012, dyard_rocks]),
+            Line("command", ["WorkSetConst", 0x8013, 15]),
+            Line("command", ["VMJump", "lbl_no_rocks"]),
+            Line("label", ["lbl_r13_rocks"]),
+            Line("command", ["WorkSetConst", 0x8012, r13_rocks]),
+            Line("command", ["WorkSetConst", 0x8013, 15]),
+            Line("command", ["VMJump", "lbl_no_rocks"]),
+            Line("label", ["lbl_well_rocks"]),
+            Line("command", ["WorkSetConst", 0x8012, well_rocks]),
+            Line("command", ["WorkSetConst", 0x8013, 15]),
+            Line("command", ["VMJump", "lbl_no_rocks"]),
+            Line("label", ["lbl_chall_rocks"]),
+            Line("command", ["WorkSetConst", 0x8012, chall_rocks]),
+            Line("command", ["WorkSetConst", 0x8013, 15]),
+            Line("label", ["lbl_no_rocks"]),
+            Line("command", ["VMReturn", ]),
+        ]
+        script_file_873.script_links[13] = "scr13"
+        script_file_873.lines.extend(new_lines)
+        script_bytes_873[:] = assemble(script_file_873)
 
 
         # QoL Plugin Compatibility
@@ -767,7 +807,7 @@ class Plugin(PluginProtocol):
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 834, 864]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)

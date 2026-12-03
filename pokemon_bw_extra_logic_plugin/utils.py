@@ -39,6 +39,21 @@ STARTING_HOUSES = {
     "Undella Town":       (412,   3,   416,   0),
 }
 
+HOUSES_CONNECTIONS = {
+    "Nuvema Town": "Player's House",
+    "Accumula Town": "Accumula Town North East House",
+    "Striaton City": "Striaton City South West House 1F",
+    "Nacrene City": "Nacrene City South East Right House",
+    "Castelia City": "Passerby Analytics HQ",
+    "Nimbasa City": "Battle Institute",
+    "Driftveil City": "Driftveil City Lower Left House East of Market",
+    "Mistralton City": "Mistralton City East House",
+    "Icirrus City": "Icirrus City House North of Pokemon Center",
+    "Opelucid City": "Opelucid City West House 1F",
+    "Lacunosa Town": "Lacunosa Town South West House",
+    "Undella Town": "Undella Town Middle Small Villa",
+}
+
 EXTRA_EXITS = {
     "Mistralton City": (0, 2),  # The Mistralton City house has three 1-tile warps for some reason
 }
