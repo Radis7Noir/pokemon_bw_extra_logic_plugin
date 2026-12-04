@@ -226,17 +226,14 @@ class Plugin(PluginProtocol):
             one_way=True,
             fixed=True
         ))
-        trainer_replacements = []
-        for trainer in trainer_table:
-            if trainer.name == "Millie" and trainer.region == "Pinwheel Forest West":
-                trainer_replacements.append((trainer, trainer._replace(region="Pinwheel Forest Center North")))
-            if trainer.name == "Sammy" and trainer.region == "Pinwheel Forest West":
-                trainer_replacements.append((trainer, trainer._replace(region="Pinwheel Forest Center South")))
-            if trainer.name == "Eva" and trainer.region == "Pinwheel Forest West":
-                trainer_replacements.append((trainer, trainer._replace(region="Pinwheel Forest Center South")))
-        for trainer, replacement in trainer_replacements:
-            trainer_table.remove(trainer)
-            trainer_table.append(replacement)
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Millie" and t_data.region == "Pinwheel Forest West":
+                trainer_table[trainer_id] = t_data._replace(region="Pinwheel Forest Center North")
+            if t_data.name == "Sammy" and t_data.region == "Pinwheel Forest West":
+                trainer_table[trainer_id] = t_data._replace(region="Pinwheel Forest Center South")
+            if t_data.name == "Eva" and t_data.region == "Pinwheel Forest West":
+                trainer_table[trainer_id] = t_data._replace(region="Pinwheel Forest Center South")
 
 
         # Dragonspiral Tower Extra Boulder
@@ -309,14 +306,10 @@ class Plugin(PluginProtocol):
             one_way=True,
             fixed=True
         ))
-
-        trainer_replacements = []
-        for trainer in trainer_table:
-            if trainer.name == "Logan" and trainer.region == "Victory Road 4F Left Cave West":
-                trainer_replacements.append((trainer, trainer._replace(region="Victory Road 4F Left Cave Trainer")))
-        for trainer, replacement in trainer_replacements:
-            trainer_table.remove(trainer)
-            trainer_table.append(replacement)
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Logan" and t_data.region == "Victory Road 4F Left Cave West":
+                trainer_table[trainer_id] = t_data._replace(region="Victory Road 4F Left Cave Trainer")
 
 
         # Route 13 Boulder
@@ -639,7 +632,7 @@ class Plugin(PluginProtocol):
         narc_file = self.get_from_narc("a/0/5/7", 865)
         self.otpp_patch_array(narc_file, loaded_file)
         force_dowsing_mchn = self.slot_data.get("force_dowsing_mchn", False)
-        if "Require Dowsing Machine" in self.general_options["modify_logic"] and force_dowsing_mchn:
+        if "require dowsing machine" in self.general_options["modify_logic"] and force_dowsing_mchn:
             script_bytes_865 = self.get_from_narc("a/0/5/7", 865)
             script_file_865 = disassemble(script_bytes_865)
             script_0_address = script_file_865.find_label(script_file_865.script_links[0]) + 1
