@@ -57,6 +57,10 @@ def encounter_can_set_or_start_autumn(old_rule: "ExtendedRule", state: Collectio
 def encounter_can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
     return old_rule(state, world) or (world.options.season_control == "randomized" and world.starting_season == "Winter" and state.has("Winter", world.player))
 
+def route_8_with_starting_season(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return old_rule(state, world) or (world.starting_season != "Winter" and (world.options.season_control == "changeable" or
+                                                                             (world.options.season_control == "randomized" and state.has(world.starting_season, world.player))))
+
 def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if not state.has_from_list_unique(BADGES, world.player, world.cynthia_badges):
         return False

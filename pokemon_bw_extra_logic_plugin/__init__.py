@@ -41,7 +41,8 @@ class Plugin(PluginProtocol):
                                                             can_set_winter, can_set_autumn, can_set_summer,
                                                             can_set_spring, can_set_other_than_winter,
                                                             encounter_can_set_spring, encounter_can_set_summer,
-                                                            encounter_can_set_autumn, encounter_can_set_winter)
+                                                            encounter_can_set_autumn, encounter_can_set_winter,
+                                                            has_helped_man_nimbasa)
         from .utils import TOWN_LIST, HOUSES_CONNECTIONS, STARTING_HOUSES
         from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
                             waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
@@ -55,7 +56,7 @@ class Plugin(PluginProtocol):
                             randomized_dark_area_victory_road, can_set_or_start_winter, can_set_or_start_autumn,
                             can_set_or_start_summer, can_set_or_start_spring, can_set_or_start_other_than_winter,
                             encounter_can_set_or_start_spring, encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
-                            encounter_can_set_or_start_winter)
+                            encounter_can_set_or_start_winter, route_8_with_starting_season)
 
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
@@ -76,6 +77,7 @@ class Plugin(PluginProtocol):
         cls.modify_rule(encounter_can_set_summer, encounter_can_set_or_start_summer)
         cls.modify_rule(encounter_can_set_autumn, encounter_can_set_or_start_autumn)
         cls.modify_rule(encounter_can_set_winter, encounter_can_set_or_start_winter)
+        cls.modify_rule(route_8_logic, route_8_with_starting_season)
 
 
         # Randomize Starting Town
@@ -201,7 +203,9 @@ class Plugin(PluginProtocol):
             if connection.region_1 == "Pinwheel Forest West" and connection.region_2 == "Pinwheel Forest East":
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(
-                    connection._replace(region_1="Pinwheel Forest Center North"))
+                    connection._replace(region_1="Pinwheel Forest Center North",
+                                        rule=AND(has_helped_man_nimbasa, pinwheel_forest_grunts_rule),
+                                        rule_2=AND(has_helped_man_nimbasa, pinwheel_forest_grunts_rule)))
                 break
 
         region_connections.connections.append(RegionConnectionData(
@@ -222,6 +226,14 @@ class Plugin(PluginProtocol):
             "Pinwheel Forest West", "Pinwheel Forest Center North", "Virtual", (),
             "Pinwheel Forest [north ledge]",
             rule=None,
+            inclusion_rule=None,
+            one_way=True,
+            fixed=True
+        ))
+        region_connections.connections.append(RegionConnectionData(
+            "Pinwheel Forest East", "Pinwheel Forest West", "Virtual", (),
+            "Pinwheel Forest [pond ledge]",
+            rule=can_use_surf,
             inclusion_rule=None,
             one_way=True,
             fixed=True
