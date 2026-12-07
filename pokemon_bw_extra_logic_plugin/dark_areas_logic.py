@@ -1,59 +1,59 @@
+from worlds.pokemon_bw import PokemonBWWorld
+from BaseClasses import CollectionState
+from worlds.pokemon_bw.data.locations import region_connections
+from worlds.pokemon_bw.data import AndExtRules as AND
+from worlds.pokemon_bw.data.locations.rules import dark_cave, has_defeated_icirrus_gym
+
+
+def randomized_dark_area_striaton_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Striaton Gym" not in world.dark_areas
+def randomized_dark_area_nacrene_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Nacrene Gym" not in world.dark_areas
+def randomized_dark_area_castelia_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Castelia Gym" not in world.dark_areas
+def randomized_dark_area_nimbasa_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Nimbasa Gym" not in world.dark_areas
+def randomized_dark_area_driftveil_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Driftveil Gym" not in world.dark_areas
+def randomized_dark_area_mistralton_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Mistralton Gym" not in world.dark_areas
+def randomized_dark_area_icirrus_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Icirrus Gym" not in world.dark_areas
+def randomized_dark_area_opelucid_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Opelucid Gym" not in world.dark_areas
+def randomized_dark_area_dreamyard_basement(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Dreamyard Basement" not in world.dark_areas
+def randomized_dark_area_wellspring_cave_1f(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Wellspring Cave 1F" not in world.dark_areas
+def randomized_dark_area_wellspring_cave_b1f(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Wellspring Cave B1F" not in world.dark_areas
+def randomized_dark_area_pinwheel_forest(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Pinwheel Forest" not in world.dark_areas
+def randomized_dark_area_relic_castle_pre_sand(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Relic Castle Pre-Sand Room" not in world.dark_areas
+def randomized_dark_area_relic_castle_post_sand(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Relic Castle Post-Sand Room" not in world.dark_areas
+def randomized_dark_area_mistralton_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Mistralton Cave" not in world.dark_areas
+def randomized_dark_area_guidance_chamber(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Guidance Chamber" not in world.dark_areas
+def randomized_dark_area_chargestone_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Chargestone Cave" not in world.dark_areas
+def randomized_dark_area_celestial_tower(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Celestial Tower" not in world.dark_areas
+def randomized_dark_area_twist_mountain(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Twist Mountain" not in world.dark_areas
+def randomized_dark_area_dragonspiral_tower(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Dragonspiral Tower" not in world.dark_areas
+def randomized_dark_area_challengers_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Challengers Cave" not in world.dark_areas
+def randomized_dark_area_victory_road(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Victory Road" not in world.dark_areas
+def randomized_dark_area_giant_chasm(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Giant Chasm" not in world.dark_areas
+
+
 def stage_init(cls):
-    from worlds.pokemon_bw import PokemonBWWorld
-    from BaseClasses import CollectionState
-    from worlds.pokemon_bw.data.locations import region_connections
-    from worlds.pokemon_bw.data import AndExtRules as AND
-    from worlds.pokemon_bw.data.locations.rules import dark_cave
-
-
-    def randomized_dark_area_striaton_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Striaton Gym" not in world.dark_areas
-    def randomized_dark_area_nacrene_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Nacrene Gym" not in world.dark_areas
-    def randomized_dark_area_castelia_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Nacrene Gym" not in world.dark_areas
-    def randomized_dark_area_nimbasa_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Nimbasa Gym" not in world.dark_areas
-    def randomized_dark_area_driftveil_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Driftveil Gym" not in world.dark_areas
-    def randomized_dark_area_mistralton_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Mistralton Gym" not in world.dark_areas
-    def randomized_dark_area_icirrus_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Icirrus Gym" not in world.dark_areas
-    def randomized_dark_area_opelucid_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Opelucid Gym" not in world.dark_areas
-    def randomized_dark_area_dreamyard_basement(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Dreamyard Basement" not in world.dark_areas
-    def randomized_dark_area_wellspring_cave_1f(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Wellspring Cave 1F" not in world.dark_areas
-    def randomized_dark_area_wellspring_cave_b1f(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Wellspring Cave B1F" not in world.dark_areas
-    def randomized_dark_area_pinwheel_forest(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Pinwheel Forest" not in world.dark_areas
-    def randomized_dark_area_relic_castle_pre_sand(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Relic Castle Pre-Sand Room" not in world.dark_areas
-    def randomized_dark_area_relic_castle_post_sand(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Relic Castle Post-Sand Room" not in world.dark_areas
-    def randomized_dark_area_mistralton_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Mistralton Cave" not in world.dark_areas
-    def randomized_dark_area_guidance_chamber(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Guidance Chamber" not in world.dark_areas
-    def randomized_dark_area_chargestone_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Chargestone Cave" not in world.dark_areas
-    def randomized_dark_area_celestial_tower(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Celestial Tower" not in world.dark_areas
-    def randomized_dark_area_twist_mountain(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Twist Mountain" not in world.dark_areas
-    def randomized_dark_area_dragonspiral_tower(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Dragonspiral Tower" not in world.dark_areas
-    def randomized_dark_area_challengers_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Challengers Cave" not in world.dark_areas
-    def randomized_dark_area_victory_road(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Victory Road" not in world.dark_areas
-    def randomized_dark_area_giant_chasm(state: CollectionState, world: "PokemonBWWorld") -> bool:
-        return dark_cave(state, world) or "Giant Chasm" not in world.dark_areas
-
-
     # Gyms
     for connection in region_connections.connections:
         if connection.region_1 == "Striaton City Near Gym" and connection.region_2 == "Striaton Gym":
@@ -587,5 +587,103 @@ def stage_init(cls):
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
                 rule=randomized_dark_area_guidance_chamber
+            ))
+            break
+
+    # Lazy logic from here, needs to be completed later
+    for connection in region_connections.connections:
+        if connection.region_1 == "Chargestone Cave Entrance North" and connection.region_2 == "Chargestone Cave 1F":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_chargestone_cave
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Chargestone Cave 1F North East" and connection.region_2 == "Mistralton City":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_chargestone_cave
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Celestial Tower 1F" and connection.region_2 == "Celestial Tower 2F":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_celestial_tower
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Twist Mountain Entrance Near Cave" and connection.region_2 == "Twist Mountain 3F South West":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_twist_mountain
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Twist Mountain 1F North East" and connection.region_2 == "Icirrus City":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_twist_mountain
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Dragonspiral Tower Outside West" and connection.region_2 == "Dragonspiral Tower 1F":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=AND(has_defeated_icirrus_gym, randomized_dark_area_dragonspiral_tower)
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Challenger's Cave 1F Near Entrance" and connection.region_2 == "Challenger's Cave 1F":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_challengers_cave
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Challenger's Cave 1F" and connection.region_2 == "Challenger's Cave 1F Near Stairs":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule_2=randomized_dark_area_challengers_cave
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Challenger's Cave B1F Near South Stairs" and connection.region_2 == "Challenger's Cave B1F":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_challengers_cave
+            ))
+            break
+
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Challenger's Cave B1F" and connection.region_2 == "Challenger's Cave B1F Near North Stairs":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule_2=randomized_dark_area_challengers_cave
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Behind Badge Gate 8" and connection.region_2 == "Victory Road Entrance":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_victory_road
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Giant Chasm Outer" and connection.region_2 == "Giant Chasm Entrance Cave":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_giant_chasm
             ))
             break

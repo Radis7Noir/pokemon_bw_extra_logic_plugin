@@ -29,6 +29,7 @@ class Plugin(PluginProtocol):
 
     @classmethod
     def stage_init(cls):
+        from worlds.pokemon_bw.data.locations.encounters.region_connections import connections as enc_connections
         from worlds.pokemon_bw.data import RegionData, RegionConnectionData, StaticEncounterData
         from worlds.pokemon_bw.data.locations import regions, region_connections
         from worlds.pokemon_bw.data.locations.ingame_items import other, overworld_items, hidden_items
@@ -42,7 +43,8 @@ class Plugin(PluginProtocol):
                                                             can_set_spring, can_set_other_than_winter,
                                                             encounter_can_set_spring, encounter_can_set_summer,
                                                             encounter_can_set_autumn, encounter_can_set_winter,
-                                                            has_helped_man_nimbasa)
+                                                            has_helped_man_nimbasa, route_8_logic)
+        from .dark_areas_logic import stage_init as dark_areas_stage_init
         from .utils import TOWN_LIST, HOUSES_CONNECTIONS, STARTING_HOUSES
         from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
                             waterfall_with_freeze_badge, dive_with_legend_badge, can_defeat_cynthia,
@@ -323,6 +325,18 @@ class Plugin(PluginProtocol):
             if t_data.name == "Logan" and t_data.region == "Victory Road 4F Left Cave West":
                 trainer_table[trainer_id] = t_data._replace(region="Victory Road 4F Left Cave Trainer")
 
+        for index in range(len(enc_connections)):
+            enc_con = enc_connections[index]
+            if enc_con.entering_region == ("ViRoad (4F LC)", "", "G"):
+                exiting_regions = enc_con.exiting_regions
+                enc_connections[index] = enc_con._replace(exiting_regions=(*exiting_regions, "Victory Road 4F Left Cave Southwest Entrance"))
+            if enc_con.entering_region == ("ViRoad (4F LC)", "", "RG"):
+                exiting_regions = enc_con.exiting_regions
+                enc_connections[index] = enc_con._replace(exiting_regions=(*exiting_regions, "Victory Road 4F Left Cave Southwest Entrance"))
+            if enc_con.entering_region == ("DrTower (2F)", "", "G"):
+                exiting_regions = enc_con.exiting_regions
+                enc_connections[index] = enc_con._replace(exiting_regions=(*exiting_regions, "Dragonspiral Tower 2F South Entrance"))
+
 
         # Route 13 Boulder
         for connection in region_connections.connections:
@@ -401,6 +415,8 @@ class Plugin(PluginProtocol):
             can_use_rock_smash,
             fixed=False
         )
+
+        dark_areas_stage_init(cls)
 
 
 
@@ -558,6 +574,7 @@ class Plugin(PluginProtocol):
             while script_file_866.lines[insert_address].parts[0] != "VMReturn":
                 insert_address += 1
             script_file_866.lines[insert_address:insert_address] = [
+                Line("command", ["FlagSet", 2402]),
                 Line("command", ["WorkSetConst", 0x407B, 3]),
                 Line("command", ["WorkSetConst", 0x407A, 2]),
                 Line("command", ["FlagSet", 508]),
