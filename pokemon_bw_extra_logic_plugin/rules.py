@@ -23,11 +23,11 @@ def strength_with_bolt_badge(old_rule: "ExtendedRule", state: CollectionState, w
             and (state.has("Bolt Badge", world.player) or not world.hm_badge_requirement))
 
 def waterfall_with_freeze_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM05 Waterfall", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM05 Waterfall", world.player) and can_use_surf(state, world) and world.hm_without_teaching))
             and (state.has("Freeze Badge", world.player) or not world.hm_badge_requirement))
 
 def dive_with_legend_badge(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
-    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM06 Dive", world.player) and state.has("HM03 Surf", world.player) and world.hm_without_teaching))
+    return (((old_rule(state, world) and not world.hm_without_teaching) or (state.has("HM06 Dive", world.player) and can_use_surf(state, world) and world.hm_without_teaching))
             and (state.has("Legend Badge", world.player) or not world.hm_badge_requirement))
 
 def can_set_or_start_winter(old_rule: "ExtendedRule", state: CollectionState, world: "PokemonBWWorld") -> bool:
@@ -83,6 +83,11 @@ def pinwheel_forest_grunts_rule(state: CollectionState, world: "PokemonBWWorld")
         return state.has("Loot Sack", world.player) or state.has("[Event] Defeating Lenora", world.player)
     if "cut" in world.pinwheel_forest_access:
         return True
+
+def pinwheel_forest_east_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if "cut" in world.pinwheel_forest_access:
+        return state.has("Loot Sack", world.player)
+    return True
 
 def pinwheel_forest_bridges_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
     return ("loot_sack" in world.pinwheel_forest_access and "cut" not in world.pinwheel_forest_access) or can_use_cut(state, world)

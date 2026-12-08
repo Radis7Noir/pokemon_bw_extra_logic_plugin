@@ -58,7 +58,7 @@ class Plugin(PluginProtocol):
                             randomized_dark_area_victory_road, can_set_or_start_winter, can_set_or_start_autumn,
                             can_set_or_start_summer, can_set_or_start_spring, can_set_or_start_other_than_winter,
                             encounter_can_set_or_start_spring, encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
-                            encounter_can_set_or_start_winter, route_8_with_starting_season)
+                            encounter_can_set_or_start_winter, route_8_with_starting_season, pinwheel_forest_east_rule)
 
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
@@ -206,8 +206,8 @@ class Plugin(PluginProtocol):
                 region_connections.connections.remove(connection)
                 region_connections.connections.append(
                     connection._replace(region_1="Pinwheel Forest Center North",
-                                        rule=AND(has_helped_man_nimbasa, pinwheel_forest_grunts_rule),
-                                        rule_2=AND(has_helped_man_nimbasa, pinwheel_forest_grunts_rule)))
+                                        rule=AND(has_helped_man_nimbasa, pinwheel_forest_east_rule),
+                                        rule_2=AND(has_helped_man_nimbasa, pinwheel_forest_east_rule)))
                 break
 
         region_connections.connections.append(RegionConnectionData(

@@ -59,7 +59,7 @@ def stage_init(cls):
         if connection.region_1 == "Striaton City Near Gym" and connection.region_2 == "Striaton Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_striaton_gym, connection.rule)
+                rule=randomized_dark_area_striaton_gym
             ))
             break
 
@@ -67,7 +67,7 @@ def stage_init(cls):
         if connection.region_1 == "Nacrene Museum" and connection.region_2 == "Nacrene Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_nacrene_gym, connection.rule)
+                rule=randomized_dark_area_nacrene_gym
             ))
             break
 
@@ -83,7 +83,7 @@ def stage_init(cls):
         if connection.region_1 == "Nimbasa City Park" and connection.region_2 == "Nimbasa Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_nimbasa_gym, connection.rule)
+                rule=randomized_dark_area_nimbasa_gym
             ))
             break
 
@@ -91,7 +91,7 @@ def stage_init(cls):
         if connection.region_1 == "Driftveil City Near Gym" and connection.region_2 == "Driftveil Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_driftveil_gym, connection.rule)
+                rule=randomized_dark_area_driftveil_gym
             ))
             break
 
@@ -99,7 +99,7 @@ def stage_init(cls):
         if connection.region_1 == "Mistralton City Near Gym" and connection.region_2 == "Mistralton Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_mistralton_gym, connection.rule)
+                rule=randomized_dark_area_mistralton_gym
             ))
             break
 
@@ -107,7 +107,7 @@ def stage_init(cls):
         if connection.region_1 == "Icirrus City" and connection.region_2 == "Icirrus Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_icirrus_gym, connection.rule)
+                rule=randomized_dark_area_icirrus_gym
             ))
             break
 
@@ -115,7 +115,7 @@ def stage_init(cls):
         if connection.region_1 == "Opelucid City Near Gym" and connection.region_2 == "Opelucid Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_opelucid_gym, connection.rule)
+                rule=randomized_dark_area_opelucid_gym
             ))
             break
 
@@ -125,7 +125,7 @@ def stage_init(cls):
         if connection.region_1 == "Dreamyard North East" and connection.region_2 == "Dreamyard Basement":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_dreamyard_basement, connection.rule)
+                rule=randomized_dark_area_dreamyard_basement
             ))
             break
 
@@ -133,7 +133,7 @@ def stage_init(cls):
         if connection.region_1 == "Dreamyard Basement" and connection.region_2 == "Dreamyard South":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_dreamyard_basement, connection.rule)
+                rule=randomized_dark_area_dreamyard_basement
             ))
             break
 
@@ -151,7 +151,7 @@ def stage_init(cls):
         if connection.region_1 == "Route 3 North" and connection.region_2 == "Wellspring Cave Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_wellspring_cave_1f, connection.rule)
+                rule=randomized_dark_area_wellspring_cave_1f
             ))
             break
 
@@ -159,7 +159,7 @@ def stage_init(cls):
         if connection.region_1 == "Wellspring Cave Inner" and connection.region_2 == "Wellspring Cave B1F Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_wellspring_cave_1f, connection.rule)
+                rule=randomized_dark_area_wellspring_cave_1f
             ))
             break
 
@@ -177,7 +177,7 @@ def stage_init(cls):
         if connection.region_1 == "Pinwheel Forest Outside" and connection.region_2 == "Pinwheel Forest South":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_pinwheel_forest, connection.rule)
+                rule=randomized_dark_area_pinwheel_forest
             ))
             break
 
@@ -185,7 +185,7 @@ def stage_init(cls):
         if connection.region_1 == "Pinwheel Forest North East" and connection.region_2 == "Rumination Field":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_pinwheel_forest, connection.rule)
+                rule=randomized_dark_area_pinwheel_forest
             ))
             break
 
@@ -193,7 +193,7 @@ def stage_init(cls):
         if connection.region_1 == "Pinwheel Forest North" and connection.region_2 == "Skyarrow Bridge Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_pinwheel_forest, connection.rule)
+                rule=randomized_dark_area_pinwheel_forest
             ))
             break
 
@@ -203,7 +203,7 @@ def stage_init(cls):
         if connection.region_1 == "Desert Resort" and connection.region_2 == "Relic Castle Towerside 1F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -211,8 +211,8 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside B1F" and connection.region_2 == "Relic Castle Towerside 1F East":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule),
-                rule_2=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand,
+                rule_2=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -220,7 +220,7 @@ def stage_init(cls):
         if connection.region_1 == "Desert Resort" and connection.region_2 == "Relic Castle Castleside 1F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -228,7 +228,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside 1F" and connection.region_2 == "Relic Castle Castleside B1F North":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -236,7 +236,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside 1F South West" and connection.region_2 == "Relic Castle Castleside B1F South":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -244,7 +244,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B1F North" and connection.region_2 == "Relic Castle Castleside 1F North":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -252,7 +252,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B1F South" and connection.region_2 == "Relic Castle Castleside B2F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -260,7 +260,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B2F" and connection.region_2 == "Relic Castle Castleside B1F North West":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -268,7 +268,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B2F" and connection.region_2 == "Relic Castle Castleside B3F South":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -276,7 +276,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B2F" and connection.region_2 == "Relic Castle Castleside B3F North East":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -284,7 +284,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B3F South" and connection.region_2 == "Relic Castle Castleside B4F East":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -292,7 +292,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B3F South" and connection.region_2 == "Relic Castle Castleside B4F South West":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -300,7 +300,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B3F North East" and connection.region_2 == "Relic Castle Castleside B2F North West":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -308,7 +308,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B4F East" and connection.region_2 == "Relic Castle Castleside B3F North West":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -316,7 +316,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside B4F South West" and connection.region_2 == "Relic Castle Castleside Sand Filled Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -325,7 +325,7 @@ def stage_init(cls):
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
                 rule=None,
-                rule_2=AND(randomized_dark_area_relic_castle_pre_sand, connection.rule)
+                rule_2=randomized_dark_area_relic_castle_pre_sand
             ))
             break
 
@@ -342,7 +342,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside Back Room" and connection.region_2 == "Relic Castle Basement Top Right Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -350,7 +350,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Top Right Room" and connection.region_2 == "Relic Castle Basement Below Top Right Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -358,7 +358,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Top Right Room" and connection.region_2 == "Relic Castle Basement Right of Top Center Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -366,7 +366,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Top Center Room" and connection.region_2 == "Relic Castle Basement Right of Top Center Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -374,7 +374,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Top Center Room" and connection.region_2 == "Relic Castle Basement Left of Top Center Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -382,7 +382,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Top Left Room" and connection.region_2 == "Relic Castle Basement Left of Top Center Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -398,7 +398,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Top Left Room" and connection.region_2 == "Relic Castle Basement Below Top Left Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -406,7 +406,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Right of Center Room" and connection.region_2 == "Relic Castle Basement Center Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -414,7 +414,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Right of Center Room" and connection.region_2 == "Relic Castle Basement Below Top Right Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -422,7 +422,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Right of Center Room" and connection.region_2 == "Relic Castle Basement Bottom Right Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -430,7 +430,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Left of Center Room" and connection.region_2 == "Relic Castle Basement Below Top Left Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -438,7 +438,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Left of Center Room" and connection.region_2 == "Relic Castle Basement Bottom Left Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -446,7 +446,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Left of Center Room" and connection.region_2 == "Relic Castle Basement Center Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -454,7 +454,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Volcarona Entrance" and connection.region_2 == "Relic Castle Basement Volcarona Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -462,7 +462,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Volcarona Entrance" and connection.region_2 == "Relic Castle Basement Left of Volcarona Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -470,7 +470,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Volcarona Entrance" and connection.region_2 == "Relic Castle Basement Right of Volcarona Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -478,7 +478,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Bottom Right Room" and connection.region_2 == "Relic Castle Basement Right of Volcarona Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -486,7 +486,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Basement Bottom Left Room" and connection.region_2 == "Relic Castle Basement Left of Volcarona Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -494,7 +494,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside Front Room" and connection.region_2 == "Relic Castle Towerside B6F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -502,7 +502,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside B6F" and connection.region_2 == "Relic Castle Towerside B5F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -510,7 +510,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside B5F" and connection.region_2 == "Relic Castle Towerside B4F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -518,7 +518,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside B4F" and connection.region_2 == "Relic Castle Towerside B3F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -526,7 +526,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside B3F" and connection.region_2 == "Relic Castle Towerside B2F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -534,7 +534,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Towerside B2F" and connection.region_2 == "Relic Castle Towerside B1F":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
