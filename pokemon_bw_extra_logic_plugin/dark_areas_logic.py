@@ -72,10 +72,10 @@ def stage_init(cls):
             break
 
     for connection in region_connections.connections:
-        if connection.region_1 == "Castelia Gym Entrance" and connection.region_2 == "Castelia Gym":
+        if connection.region_1 == "Castelia Cty Gym Street" and connection.region_2 == "Castelia Gym Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_castelia_gym, connection.rule)
+                rule=randomized_dark_area_castelia_gym
             ))
             break
 

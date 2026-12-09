@@ -604,9 +604,13 @@ class Plugin(PluginProtocol):
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
+            for i in [12, 32, 124, 214, 292, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
+                self.otpp_patch_array(narc_file, loaded_file)
+            for i in [146]:
+                loaded_file = pkgutil.get_data(__name__, f"files/a125/{i:03d}")
+                narc_file = self.get_from_narc("a/1/2/5", i)
                 self.otpp_patch_array(narc_file, loaded_file)
 
             # Options
@@ -649,7 +653,11 @@ class Plugin(PluginProtocol):
 
 
          # Always On
-        for i in [16, 28, 62, 317, 321, 389, 397]:
+        for i in [674]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
+            narc_file = self.get_from_narc("a/0/5/7", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+        for i in [16, 28, 62, 317, 321, 337, 389, 397]:
             loaded_file = pkgutil.get_data(__name__, f"files/a125/{i:03d}")
             narc_file = self.get_from_narc("a/1/2/5", i)
             self.otpp_patch_array(narc_file, loaded_file)
@@ -847,14 +855,14 @@ class Plugin(PluginProtocol):
         script_bytes_873 = self.get_from_narc("a/0/5/7", 873)
         script_file_873 = disassemble(script_bytes_873)
         new_lines = [
-            Line("label", ["lbl_rock_smash_encounters"]),
+            Line("label", ["scr13"]),
             Line("command", ["WorkCmpConst", 0x8000, 1]),
             Line("command", ["VMJumpIf", 1, "lbl_r13_rocks"]),
             Line("command", ["WorkCmpConst", 0x8000, 2]),
             Line("command", ["VMJumpIf", 1, "lbl_well_rocks"]),
             Line("command", ["WorkCmpConst", 0x8000, 3]),
             Line("command", ["VMJumpIf", 1, "lbl_chall_rocks"]),
-            Line("command", ["WorkSetConst", 0x8012, dyard_rocks]),
+            Line("command", ["WorkSetConst", 0x8012, well_rocks]),
             Line("command", ["WorkSetConst", 0x8013, 15]),
             Line("command", ["VMJump", "lbl_no_rocks"]),
             Line("label", ["lbl_r13_rocks"]),
@@ -862,7 +870,7 @@ class Plugin(PluginProtocol):
             Line("command", ["WorkSetConst", 0x8013, 15]),
             Line("command", ["VMJump", "lbl_no_rocks"]),
             Line("label", ["lbl_well_rocks"]),
-            Line("command", ["WorkSetConst", 0x8012, well_rocks]),
+            Line("command", ["WorkSetConst", 0x8012, dyard_rocks]),
             Line("command", ["WorkSetConst", 0x8013, 15]),
             Line("command", ["VMJump", "lbl_no_rocks"]),
             Line("label", ["lbl_chall_rocks"]),
@@ -871,7 +879,7 @@ class Plugin(PluginProtocol):
             Line("label", ["lbl_no_rocks"]),
             Line("command", ["VMReturn", ]),
         ]
-        script_file_873.script_links[13] = "lbl_rock_smash_encounters"
+        script_file_873.script_links[13] = "scr13"
         script_file_873.lines.extend(new_lines)
         script_bytes_873[:] = assemble(script_file_873)
 
