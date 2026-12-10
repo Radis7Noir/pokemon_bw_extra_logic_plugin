@@ -453,6 +453,12 @@ class Plugin(PluginProtocol):
     def generate_early(self):
         from worlds.pokemon_bw.data.pokemon.movesets_tm_hm import table as moveset_table
         from .utils import TOWN_LIST, DEFAULT_STARTING_TOWN, ALL_DARK_AREAS, DEFAULT_DARK_AREAS
+        from worlds.pokemon_bw.data.version import version
+
+
+        # Version Check
+        if not (0, 4, 10) < version < (0, 5, 0):
+            raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.10. Please update or delete the plugin apworld in the custom_worlds folder.")
 
 
         self.world.rock_smash_species = set(name for name, data in moveset_table.items() if "TM94" in data.tm_hm_moves)
@@ -559,6 +565,13 @@ class Plugin(PluginProtocol):
         import orjson
         from worlds.pokemon_bw.patch.script_editing import disassemble, assemble, Line
         from .utils import DEFAULT_STARTING_TOWN, STARTING_HOUSES, EXTRA_EXITS, DARK_AREA_ZONES, set_warp_target
+        from worlds.pokemon_bw.data.version import version
+
+
+        # Version Check
+        if not (0, 4, 10) < version < (0, 5, 0):
+            raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.10. Please update or delete the plugin apworld in the custom_worlds folder.")
+
 
         # QoL Plugin Compatibility
         if not any(p.name == "Pokemon BW QoL Plugin" for p in self.all_plugins):
