@@ -1093,7 +1093,7 @@ Pokemon Black and White:
         # `loot_sack_or_cut` moves the Loot Sack grunts a bit further west and adds cuttable trees
         # to the middle section of the forest. A Petilil NPC appears after defeating Team Plasma
         # to send the player back at the south entrance. The east section of the forest is also blocked
-        # until Team Plasma is defeated.
+        # by Loot Sack grunts.
         #
         # NOTE: The Dragon Skull item is always required to go in and out of the forest from the north.
         loot_sack: 0
