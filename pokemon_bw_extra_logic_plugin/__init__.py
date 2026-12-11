@@ -457,7 +457,7 @@ class Plugin(PluginProtocol):
 
 
         # Version Check
-        if not (0, 4, 10) < version < (0, 5, 0):
+        if not (0, 4, 10) <= version < (0, 5, 0):
             raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.10. Please update or delete the plugin apworld in the custom_worlds folder.")
 
 
@@ -569,7 +569,7 @@ class Plugin(PluginProtocol):
 
 
         # Version Check
-        if not (0, 4, 10) < version < (0, 5, 0):
+        if not (0, 4, 10) <= version < (0, 5, 0):
             raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.10. Please update or delete the plugin apworld in the custom_worlds folder.")
 
 
@@ -613,10 +613,20 @@ class Plugin(PluginProtocol):
             script_bytes_866[:] = assemble(script_file_866)
 
             # Required
-            for i in [21, 67, 112, 163, 271, 280, 283, 349, 353, 356, 385, 428, 429, 435]:
+            for i in [21, 163, 271, 280, 283, 349, 353, 356, 385, 428, 429, 435]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
+
+            suffix = ""
+            if self.general_options["funny_dialog"]:
+                suffix = "_funny"
+            for i in [67, 112]:
+                loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}{suffix}")
+                narc_file = self.get_from_narc("a/0/0/3", i)
+                self.otpp_patch_array(narc_file, loaded_file)
+
+
             for i in [12, 32, 124, 214, 292, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
