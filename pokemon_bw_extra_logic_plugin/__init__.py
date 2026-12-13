@@ -55,8 +55,8 @@ class Plugin(PluginProtocol):
                             dreamyard_boulder_south_rule, dreamyard_basement_rocks_rule, dreamyard_basement_rocks_enabled,
                             route_13_rocks_rule, route_13_boulder_west_rule, route_13_boulder_east_rule, route_13_rocks_enabled,
                             route_13_wingulls_rule, victory_road_4f_boulder_rule, randomized_dark_area_dragonspiral_tower,
-                            randomized_dark_area_victory_road, can_set_or_start_winter, can_set_or_start_autumn,
-                            can_set_or_start_summer, can_set_or_start_spring, can_set_or_start_other_than_winter,
+                            randomized_dark_area_victory_road, randomized_dark_area_wellspring_cave_1f, can_set_or_start_winter,
+                            can_set_or_start_autumn, can_set_or_start_summer, can_set_or_start_spring, can_set_or_start_other_than_winter,
                             encounter_can_set_or_start_spring, encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
                             encounter_can_set_or_start_winter, route_8_with_starting_season, pinwheel_forest_east_rule)
 
@@ -151,7 +151,9 @@ class Plugin(PluginProtocol):
         overworld_items.table["Wellspring Cave - 1F north east item"] = overworld_items.table["Wellspring Cave - 1F north east item"]._replace(rule=cave_connection_item_rule)
         hidden_items.table["Wellspring Cave - 1F hidden item #1"] = hidden_items.table["Wellspring Cave - 1F hidden item #1"]._replace(rule=cave_connection_item_rule)
         overworld_items.table["Challenger's Cave - B1F south item"] = overworld_items.table["Challenger's Cave - B1F south item"]._replace(rule=cave_connection_item_rule)
-
+        overworld_items.table["Route 3 - Item from girl after Wellspring Cave #1"] = overworld_items.table["Route 3 - Item from girl after Wellspring Cave #1"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
+        overworld_items.table["Route 3 - Item from girl after Wellspring Cave #2"] = overworld_items.table["Route 3 - Item from girl after Wellspring Cave #2"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
+        overworld_items.table["Route 3 - Item from girl after Wellspring Cave #3"] = overworld_items.table["Route 3 - Item from girl after Wellspring Cave #3"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
 
         region_connections.connections.append(RegionConnectionData(
             "Mistralton City", "Village Bridge", "Virtual", (), "Flying with Maglev Pass",

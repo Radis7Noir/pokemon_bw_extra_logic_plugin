@@ -187,3 +187,6 @@ def randomized_dark_area_dragonspiral_tower(state: CollectionState, world: "Poke
 
 def randomized_dark_area_victory_road(state: CollectionState, world: "PokemonBWWorld") -> bool:
     return dark_cave(state, world) or "Victory Road" not in world.dark_areas
+
+def randomized_dark_area_wellspring_cave_1f(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Wellspring Cave 1F" not in world.dark_areas
