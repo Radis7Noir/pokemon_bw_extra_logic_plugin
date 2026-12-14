@@ -2,7 +2,7 @@ from worlds.pokemon_bw import PokemonBWWorld
 from BaseClasses import CollectionState
 from worlds.pokemon_bw.data.locations import region_connections
 from worlds.pokemon_bw.data import AndExtRules as AND
-from worlds.pokemon_bw.data.locations.rules import dark_cave, has_defeated_icirrus_gym
+from worlds.pokemon_bw.data.locations.rules import dark_cave, has_defeated_icirrus_gym, has_confronted_plasma_cold_storage
 
 
 def randomized_dark_area_striaton_gym(state: CollectionState, world: "PokemonBWWorld") -> bool:
@@ -33,6 +33,8 @@ def randomized_dark_area_relic_castle_pre_sand(state: CollectionState, world: "P
     return dark_cave(state, world) or "Relic Castle Pre-Sand Room" not in world.dark_areas
 def randomized_dark_area_relic_castle_post_sand(state: CollectionState, world: "PokemonBWWorld") -> bool:
     return dark_cave(state, world) or "Relic Castle Post-Sand Room" not in world.dark_areas
+def randomized_dark_area_cold_storage(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    return dark_cave(state, world) or "Cold Storage" not in world.dark_areas
 def randomized_dark_area_mistralton_cave(state: CollectionState, world: "PokemonBWWorld") -> bool:
     return dark_cave(state, world) or "Mistralton Cave" not in world.dark_areas
 def randomized_dark_area_guidance_chamber(state: CollectionState, world: "PokemonBWWorld") -> bool:
@@ -72,7 +74,7 @@ def stage_init(cls):
             break
 
     for connection in region_connections.connections:
-        if connection.region_1 == "Castelia Cty Gym Street" and connection.region_2 == "Castelia Gym Entrance":
+        if connection.region_1 == "Castelia City Gym Street" and connection.region_2 == "Castelia Gym Entrance":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
                 rule=randomized_dark_area_castelia_gym
@@ -91,7 +93,7 @@ def stage_init(cls):
         if connection.region_1 == "Driftveil City Near Gym" and connection.region_2 == "Driftveil Gym":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=randomized_dark_area_driftveil_gym
+                rule=AND(randomized_dark_area_driftveil_gym, randomized_dark_area_cold_storage)
             ))
             break
 
@@ -387,10 +389,10 @@ def stage_init(cls):
             break
 
     for connection in region_connections.connections:
-        if connection.region_1 == "Relic Castle Basement Top Left Room" and connection.region_2 == "Relic Castle Basement Front Room":
+        if connection.region_1 == "Relic Castle Basement Top Left Room" and connection.region_2 == "Relic Castle Towerside Front Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=randomized_dark_area_relic_castle_post_sand
             ))
             break
 
@@ -685,5 +687,13 @@ def stage_init(cls):
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
                 rule=randomized_dark_area_giant_chasm
+            ))
+            break
+
+    for connection in region_connections.connections:
+        if connection.region_1 == "Cold Storage" and connection.region_2 == "Cold Storage Building":
+            region_connections.connections.remove(connection)
+            region_connections.connections.append(connection._replace(
+                rule=randomized_dark_area_cold_storage
             ))
             break

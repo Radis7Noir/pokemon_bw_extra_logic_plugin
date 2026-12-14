@@ -43,7 +43,11 @@ class Plugin(PluginProtocol):
                                                             can_set_spring, can_set_other_than_winter,
                                                             encounter_can_set_spring, encounter_can_set_summer,
                                                             encounter_can_set_autumn, encounter_can_set_winter,
-                                                            has_helped_man_nimbasa, route_8_logic)
+                                                            has_helped_man_nimbasa, route_8_logic,
+                                                            has_defeated_striaton_gym, has_defeated_nacrene_gym,
+                                                            has_defeated_castelia_gym, has_defeated_nimbasa_gym,
+                                                            has_defeated_driftveil_gym, has_defeated_mistralton_gym,
+                                                            has_defeated_opelucid_gym)
         from .dark_areas_logic import stage_init as dark_areas_stage_init
         from .utils import TOWN_LIST, HOUSES_CONNECTIONS, STARTING_HOUSES
         from .rules import (can_use_rock_smash, cut_with_trio_badge, surf_with_quake_badge, strength_with_bolt_badge,
@@ -62,7 +66,9 @@ class Plugin(PluginProtocol):
 
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
-
+        other.table["Route 3 - Item from girl after Wellspring Cave #1"] = other.table["Route 3 - Item from girl after Wellspring Cave #1"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
+        other.table["Route 3 - Item from girl after Wellspring Cave #2"] = other.table["Route 3 - Item from girl after Wellspring Cave #2"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
+        other.table["Route 3 - Item from girl after Wellspring Cave #3"] = other.table["Route 3 - Item from girl after Wellspring Cave #3"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
 
         # Rule Edits
         cls.modify_rule(can_use_cut, cut_with_trio_badge)
@@ -151,9 +157,7 @@ class Plugin(PluginProtocol):
         overworld_items.table["Wellspring Cave - 1F north east item"] = overworld_items.table["Wellspring Cave - 1F north east item"]._replace(rule=cave_connection_item_rule)
         hidden_items.table["Wellspring Cave - 1F hidden item #1"] = hidden_items.table["Wellspring Cave - 1F hidden item #1"]._replace(rule=cave_connection_item_rule)
         overworld_items.table["Challenger's Cave - B1F south item"] = overworld_items.table["Challenger's Cave - B1F south item"]._replace(rule=cave_connection_item_rule)
-        overworld_items.table["Route 3 - Item from girl after Wellspring Cave #1"] = overworld_items.table["Route 3 - Item from girl after Wellspring Cave #1"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
-        overworld_items.table["Route 3 - Item from girl after Wellspring Cave #2"] = overworld_items.table["Route 3 - Item from girl after Wellspring Cave #2"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
-        overworld_items.table["Route 3 - Item from girl after Wellspring Cave #3"] = overworld_items.table["Route 3 - Item from girl after Wellspring Cave #3"]._replace(rule=randomized_dark_area_wellspring_cave_1f)
+
 
         region_connections.connections.append(RegionConnectionData(
             "Mistralton City", "Village Bridge", "Virtual", (), "Flying with Maglev Pass",
@@ -179,6 +183,65 @@ class Plugin(PluginProtocol):
             one_way=False,
             fixed=True
         ))
+
+
+        # Post-Gym Locations for Dark Areas
+
+        # Striaton Gym
+        for connection in region_connections.connections:
+            if connection.region_1 == "Striaton City East Upper House 1F" and connection.region_2 == "Striaton City East Upper House 2F":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=has_defeated_striaton_gym))
+                break
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Grunt" and t_data.region == "Dreamyard North West":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_striaton_gym)
+
+        # Nacrene Gym
+        other.table["Nacrene City - Item from Bianca"] = other.table["Nacrene City - Item from Bianca"]._replace(rule=has_defeated_nacrene_gym)
+
+        # Castelia Gym
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Bianca" and t_data.region == "Castelia Gate":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_castelia_gym)
+            if t_data.name == "Cheren" and t_data.region == "Route 4 South":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_castelia_gym)
+
+        # Nimbasa Gym
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Cheren" and t_data.region == "Route 5":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_nimbasa_gym)
+
+        # Driftveil Gym
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Bianca" and t_data.region == "Driftveil City":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_driftveil_gym)
+
+        # Mistralton Gym
+        overworld_items.table["Mistralton City - Appearing item at south end of runway"] = overworld_items.table["Mistralton City - Appearing item at south end of runway"]._replace(rule=has_defeated_mistralton_gym)
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Cheren" and t_data.region == "Twist Mountain Entrance":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_mistralton_gym)
+
+        # Opelucid Gym
+        other.table["Opelucid City - Item from Professor Juniper"] = other.table["Opelucid City - Item from Professor Juniper"]._replace(rule=has_defeated_opelucid_gym)
+        other.table["Route 10 - Item from Bianca #1"] = other.table["Route 10 - Item from Bianca #1"]._replace(rule=has_defeated_opelucid_gym)
+        other.table["Route 10 - Item from Bianca #2"] = other.table["Route 10 - Item from Bianca #2"]._replace(rule=has_defeated_opelucid_gym)
+        for trainer_id in range(len(trainer_table)):
+            t_data = trainer_table[trainer_id]
+            if t_data.name == "Cheren" and t_data.region == "Route 10":
+                trainer_table[trainer_id] = t_data._replace(access_rule=has_defeated_opelucid_gym)
+        for event in story_events_table:
+            if event.name == "Heard weather warning route 10 gate":
+                story_events_table.remove(event)
+                story_events_table.append(event._replace(access_rule=has_defeated_opelucid_gym))
+                break
 
 
         # Pinwheel Forest Access
