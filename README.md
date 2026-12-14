@@ -11,7 +11,7 @@ The host MUST have the plugin installed before generating to ensure the logic of
 - Check out the [ROM Changes](https://github.com/Radis7Noir/pokemon_bw_extra_logic_plugin/blob/main/ROM%20Changes.md) page to see the list of changes.
 
 ### Options
-Check out the [YAML Template](https://github.com/Radis7Noir/pokemon_bw_extra_logic_plugin/blob/main/Pokemon%20Black%20and%20White.yaml#L959) file to see the options and their descriptions.
+- Check out the [YAML Template](https://github.com/Radis7Noir/pokemon_bw_extra_logic_plugin/blob/main/Pokemon%20Black%20and%20White.yaml#L959) file to see the options and their descriptions.
 
 ## Installation
 - Download the latest release of the plugin APworld
@@ -65,4 +65,4 @@ This project does not contain AI generated art or assets. Claude (an LLM) was us
  - Debug code
  - Fix code
 
-This should not represent more than 5% of the work done for the entire project and it is no longer used since v2.0.0. Very few of the fixes are still in the code. Everything is reviewed and tested manually.
+This should not represent more than 5% of the work done for the entire project and it is no longer used since v2.0.0. Very few of the fixes are still in the code. Everything was reviewed and tested manually.
