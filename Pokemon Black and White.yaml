@@ -983,7 +983,7 @@ Pokemon Black and White:
       randomize_starting_town:
         # Randomly chooses a town to start in and switches the Player's House with another from that town.
         # Black City/White Forest and Pokémon League cannot be chosen as a starting town.
-        # If Cynthia is set as the goal, Undella Town and Lacunosa Town will be blacklisted.
+        # If Cynthia is set as the only goal, Undella Town and Lacunosa Town will be blacklisted.
         # NOTE: When starting in Mistralton City, the Move Reminder house will be located in Nuvema Town.
         #
         # WARNING: Some starting towns may produce difficult starts without level scaling.
