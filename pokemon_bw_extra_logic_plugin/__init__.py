@@ -762,7 +762,7 @@ class Plugin(PluginProtocol):
             script_bytes_865 = self.get_from_narc("a/0/5/7", 865)
             script_file_865 = disassemble(script_bytes_865)
             script_0_address = script_file_865.find_label(script_file_865.script_links[0]) + 1
-            while (line := script_file_865.lines[script_0_address].parts)[0] != "VMReturn":
+            while (line := script_file_865.lines[script_0_address].parts)[0] != "VMNop":
                 script_0_address += 1
                 if line[0] == "WorkCmpConst" and line[1] == 0x8020 and line[2] == 0:
                     line[2] = 1
