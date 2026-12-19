@@ -24,7 +24,7 @@ class Plugin(PluginProtocol):
 
     name = "Pokemon BW Extra Logic Plugin"
     domain = "extra_logic"
-    version = "2.0.1"
+    version = "2.0.2"
     author = "RadisNoir"
 
     @classmethod
