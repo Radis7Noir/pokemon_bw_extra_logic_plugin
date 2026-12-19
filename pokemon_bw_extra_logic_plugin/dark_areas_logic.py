@@ -335,8 +335,7 @@ def stage_init(cls):
         if connection.region_1 == "Relic Castle Castleside Sand Filled Room" and connection.region_2 == "Relic Castle Castleside Back Room":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
-                rule=None,
-                rule_2=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
+                rule=AND(randomized_dark_area_relic_castle_post_sand, connection.rule)
             ))
             break
 
