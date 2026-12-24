@@ -63,9 +63,13 @@ def route_8_with_starting_season(old_rule: "ExtendedRule", state: CollectionStat
 
 
 def tm_requirement_enabled(world: "PokemonBWWorld") -> bool:
-    if not "TMs" in world.badge_gates_requirement or not "TMs" in world.pokemon_league_requirement or not "TMs" in world.cynthia_requirement:
-        return False
-    return True
+    if "TMs" in world.badge_gates_requirement:
+        return True
+    if "TMs" in world.pokemon_league_requirement:
+        return True
+    if "TMs" in world.cynthia_requirement:
+        return True
+    return False
 
 def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if not state.has_from_list_unique(BADGES, world.player, world.cynthia_badges):
@@ -76,7 +80,7 @@ def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
         return False
     if not state.has_from_list_unique(TMS, world.player, world.cynthia_tms):
         return False
-    if "Post-Ghetsis" in world.cynthia_requirement and not state.has("[Event] Defeating Ghetsis", world.player):
+    if "Ghetsis" in world.cynthia_requirement and not state.has("[Event] Defeating Ghetsis", world.player):
         return False
     return True
 
@@ -205,7 +209,7 @@ def pinwheel_forest_grunts_rule(state: CollectionState, world: "PokemonBWWorld")
     if "loot_sack" in world.pinwheel_forest_access and "or" not in world.pinwheel_forest_access:
         return state.has("Loot Sack", world.player)
     if "lenora" in world.pinwheel_forest_access:
-        return state.has("Loot Sack", world.player) or state.has("[Event] Defeating Lenora", world.player)
+        return state.has("Loot Sack", world.player) or state.has("[Event] Defeating leader Lenora", world.player)
     if "cut" in world.pinwheel_forest_access:
         return True
 

@@ -575,7 +575,7 @@ def stage_init(cls):
             break
 
     for connection in region_connections.connections:
-        if connection.region_1 == "Mistralton Cave 2F Center" and connection.region_2 == "Guidance Chamber Near Stairs":
+        if connection.region_1 == "Mistralton Cave 2F Center Near Stairs" and connection.region_2 == "Guidance Chamber Near Stairs":
             region_connections.connections.remove(connection)
             region_connections.connections.append(connection._replace(
                 rule=randomized_dark_area_mistralton_cave,

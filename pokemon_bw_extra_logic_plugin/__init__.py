@@ -24,7 +24,7 @@ class Plugin(PluginProtocol):
 
     name = "Pokemon BW Extra Logic Plugin"
     domain = "extra_logic"
-    version = "2.0.2"
+    version = "2.1.0"
     author = "RadisNoir"
 
     @classmethod
@@ -592,7 +592,8 @@ class Plugin(PluginProtocol):
             for item in item_pool:
                 if item.name in TMS:
                     item.classification = ItemClassification.progression
-                    break
+
+
 
     def generate_early(self):
         from worlds.pokemon_bw.data.pokemon.movesets_tm_hm import table as moveset_table
@@ -800,7 +801,7 @@ class Plugin(PluginProtocol):
                 self.otpp_patch_array(narc_file, loaded_file)
 
 
-            for i in [12, 32, 124, 214, 292, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)
@@ -936,36 +937,34 @@ class Plugin(PluginProtocol):
             self.otpp_patch_array(narc_file, loaded_file)
         pokemon_league_requirement = self.slot_data.get("pokemon_league_requirement", ["Badges"])
         requirement_counts = self.slot_data.get("requirement_counts", {})
-        pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 8)
+        pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 8) if "Badges" in pokemon_league_requirement else 0
         pokemon_league_gyms = requirement_counts.get("Pokemon League Gyms", 0)
         pokemon_league_hms = requirement_counts.get("Pokemon League HMs", 0)
         pokemon_league_tms = requirement_counts.get("Pokemon League TMs", 0)
 
-        if badge_gates_requirement != []:
-            for i in [272, 292]:
-                script_bytes_i = self.get_from_narc("a/0/5/7", i)
-                script_file_i = disassemble(script_bytes_i)
-                script_8_address = script_file_i.find_label(script_file_i.script_links[8]) + 1
-                while (line := script_file_i.lines[script_8_address].parts)[0] != "VMReturn":
-                    script_8_address += 1
+        for i in [272, 292]:
+            script_bytes_i = self.get_from_narc("a/0/5/7", i)
+            script_file_i = disassemble(script_bytes_i)
+            script_8_address = script_file_i.find_label(script_file_i.script_links[8]) + 1
+            while (line := script_file_i.lines[script_8_address].parts)[0] != "VMReturn":
+                script_8_address += 1
 
-                    if "Badges" in pokemon_league_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 8:
-                            line[2] = pokemon_league_badges
+                if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 8:
+                    line[2] = pokemon_league_badges
 
-                    if "Gyms" in pokemon_league_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
-                            line[2] = pokemon_league_gyms
+                if "Gyms" in pokemon_league_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
+                        line[2] = pokemon_league_gyms
 
-                    if "HMs" in pokemon_league_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
-                            line[2] = pokemon_league_hms
+                if "HMs" in pokemon_league_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                        line[2] = pokemon_league_hms
 
-                    if "TMs" in badge_gates_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
-                            line[2] = pokemon_league_tms
+                if "TMs" in pokemon_league_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                        line[2] = pokemon_league_tms
 
-                script_bytes_i[:] = assemble(script_file_i)
+            script_bytes_i[:] = assemble(script_file_i)
 
 
         # Cynthia Requirement
