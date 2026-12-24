@@ -1006,14 +1006,39 @@ Pokemon Black and White:
       ##############
       # Roadblocks #
       ##############
-      cynthia_requirement:
-        # Sets the requirement(s) to battle Cynthia in Undella Town. All modifiers can be combined.
+      badge_gates_requirement:
+        # Sets the requirement(s) to go through the Badge Gates blocking Victory Road.
+        # All modifiers can be combined. Leave empty to keep the singular Badge check.
         #
         # 'Badges': Adds the number of obtained badges defined in `requirement_counts` as a requirement.
         # 'Gyms': Adds the number of defeated gyms defined in `requirement_counts` as a requirement.
-        # 'Post-Ghetsis': Adds clearing N's Castle and seeing the credits as a requirement.
+        # 'HMs': Adds the number of HMs defined in `requirement_counts` as a requirement.
+        # 'TMs': Adds the number of TMs defined in `requirement_counts` as a requirement.
         #
-        # ['Badges', 'Gyms', 'Post-Ghetsis']
+        # ['Badges', 'Gyms', 'HMs', 'TMs']
+        []
+
+      pokemon_league_requirement:
+        # Sets the requirement(s) to challenge the Elite Four. All modifiers can be combined.
+        #
+        # 'Badges': Adds the number of obtained badges defined in `requirement_counts` as a requirement.
+        # 'Gyms': Adds the number of defeated gyms defined in `requirement_counts` as a requirement.
+        # 'HMs': Adds the number of HMs defined in `requirement_counts` as a requirement.
+        # 'TMs': Adds the number of TMs defined in `requirement_counts` as a requirement.
+        #
+        # ['Badges', 'Gyms', 'HMs', 'TMs']
+        ['Badges']
+
+      cynthia_requirement:
+        # Sets the requirement(s) to battle Cynthia in Undella Town. All modifiers can be combined.
+        #
+        # 'Ghetsis': Adds clearing N's Castle and seeing the credits as a requirement.
+        # 'Badges': Adds the number of obtained badges defined in `requirement_counts` as a requirement.
+        # 'Gyms': Adds the number of defeated gyms defined in `requirement_counts` as a requirement.
+        # 'HMs': Adds the number of HMs defined in `requirement_counts` as a requirement.
+        # 'TMs': Adds the number of TMs defined in `requirement_counts` as a requirement.
+        #
+        # ['Ghetsis', 'Badges', 'Gyms', 'HMs', 'TMs']
         []
 
       requirement_counts:
@@ -1021,8 +1046,18 @@ Pokemon Black and White:
         #
         # NOTE: `random-range-x-y` is not supported, but you can randomize the result like this:
         # Cynthia Badges: {0: 50, 1: 50, 3: 50, 4: 50, 5: 50, 6: 50, 7: 50, 8: 50}
+        Badge Gates Badges: 0
+        Badge Gates Gyms: 0
+        Badge Gates HMs: 0
+        Badge Gates TMs: 0
+        Pokemon League Badges: 8
+        Pokemon League Gyms: 0
+        Pokemon League HMs: 0
+        Pokemon League TMs: 0
         Cynthia Badges: 0
         Cynthia Gyms: 0
+        Cynthia HMs: 0
+        Cynthia TMs: 0
 
       dark_areas:
         # Sets which areas are dark until Flash is used.

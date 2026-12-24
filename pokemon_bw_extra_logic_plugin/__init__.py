@@ -641,10 +641,10 @@ class Plugin(PluginProtocol):
         self.world.badge_gates_tms = requirement_counts.get("Badge Gates TMs", 0) if "TMs" in badge_gates_requirement else 0
         self.world.badge_gates_requirement = badge_gates_requirement
 
-        pokemon_league_requirement: list[str] = self.get_option("pokemon_league_requirement", [], list, support_weighting=False)
+        pokemon_league_requirement: list[str] = self.get_option("pokemon_league_requirement", ["Badges"], list, support_weighting=False)
         self.slot_data["pokemon_league_requirement"] = pokemon_league_requirement
         self.world.pokemon_league_gyms = requirement_counts.get("Pokemon League Gyms", 0) if "Gyms" in pokemon_league_requirement else 0
-        self.world.pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 0) if "Badges" in pokemon_league_requirement else 0
+        self.world.pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 8) if "Badges" in pokemon_league_requirement else 0
         self.world.pokemon_league_hms = requirement_counts.get("Pokemon League HMs", 0) if "HMs" in pokemon_league_requirement else 0
         self.world.pokemon_league_tms = requirement_counts.get("Pokemon League TMs", 0) if "TMs" in pokemon_league_requirement else 0
         self.world.pokemon_league_requirement = pokemon_league_requirement
@@ -934,9 +934,9 @@ class Plugin(PluginProtocol):
             loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
             narc_file = self.get_from_narc("a/0/5/7", i)
             self.otpp_patch_array(narc_file, loaded_file)
-        pokemon_league_requirement = self.slot_data.get("pokemon_league_requirement", [])
+        pokemon_league_requirement = self.slot_data.get("pokemon_league_requirement", ["Badges"])
         requirement_counts = self.slot_data.get("requirement_counts", {})
-        pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 0)
+        pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 8)
         pokemon_league_gyms = requirement_counts.get("Pokemon League Gyms", 0)
         pokemon_league_hms = requirement_counts.get("Pokemon League HMs", 0)
         pokemon_league_tms = requirement_counts.get("Pokemon League TMs", 0)
@@ -950,7 +950,7 @@ class Plugin(PluginProtocol):
                     script_8_address += 1
 
                     if "Badges" in pokemon_league_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 0:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 8:
                             line[2] = pokemon_league_badges
 
                     if "Gyms" in pokemon_league_requirement:
@@ -981,7 +981,7 @@ class Plugin(PluginProtocol):
         cynthia_badges = requirement_counts.get("Cynthia Badges", 0)
         cynthia_hms = requirement_counts.get("Cynthia HMs", 0)
         cynthia_tms = requirement_counts.get("Cynthia TMs", 0)
-        is_cynthia_post_ghetsis = "Post-Ghetsis" in cynthia_requirement
+        is_cynthia_post_ghetsis = "Ghetsis" in cynthia_requirement
 
         if cynthia_requirement != []:
             script_bytes_834 = self.get_from_narc("a/0/5/7", 834)
