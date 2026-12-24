@@ -62,7 +62,9 @@ class Plugin(PluginProtocol):
                             randomized_dark_area_victory_road, randomized_dark_area_wellspring_cave_1f, can_set_or_start_winter,
                             can_set_or_start_autumn, can_set_or_start_summer, can_set_or_start_spring, can_set_or_start_other_than_winter,
                             encounter_can_set_or_start_spring, encounter_can_set_or_start_summer, encounter_can_set_or_start_autumn,
-                            encounter_can_set_or_start_winter, route_8_with_starting_season, pinwheel_forest_east_rule)
+                            encounter_can_set_or_start_winter, route_8_with_starting_season, pinwheel_forest_east_rule,
+                            badge_gate_1_rule, badge_gate_2_rule, badge_gate_3_rule, badge_gate_4_rule, badge_gate_5_rule,
+                            badge_gate_6_rule, badge_gate_7_rule, badge_gate_8_rule, pokemon_league_rule)
 
         # Always On
         other.table["Nuvema Town - Item #2 from Mom"] = other.table["Nuvema Town - Item #2 from Mom"]._replace(region="Player's House")
@@ -137,13 +139,85 @@ class Plugin(PluginProtocol):
             ))
 
 
+        # Badge Gates Requirement
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 1" and connection.region_2 == "Behind Badge Gate 1":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_1_rule,
+                                        rule_2=badge_gate_1_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 2" and connection.region_2 == "Behind Badge Gate 2":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_2_rule,
+                                        rule_2=badge_gate_2_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 3" and connection.region_2 == "Behind Badge Gate 3":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_3_rule,
+                                        rule_2=badge_gate_3_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 4" and connection.region_2 == "Behind Badge Gate 4":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_4_rule,
+                                        rule_2=badge_gate_4_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 5" and connection.region_2 == "Behind Badge Gate 5":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_5_rule,
+                                        rule_2=badge_gate_5_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 6" and connection.region_2 == "Behind Badge Gate 6":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_6_rule,
+                                        rule_2=badge_gate_6_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 7" and connection.region_2 == "Behind Badge Gate 7":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_7_rule,
+                                        rule_2=badge_gate_7_rule))
+                break
+
+        for connection in region_connections.connections:
+            if connection.region_1 == "Badge Gate 8" and connection.region_2 == "Behind Badge Gate 8":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=badge_gate_8_rule,
+                                        rule_2=badge_gate_8_rule))
+                break
+
+        # Pokémon League Requirement
+        for connection in region_connections.connections:
+            if connection.region_1 == "Pokémon League Outside" and connection.region_2 == "Pokémon League Main Hall":
+                region_connections.connections.remove(connection)
+                region_connections.connections.append(
+                    connection._replace(rule=pokemon_league_rule))
+                break
+
         # Cynthia Requirement
         for event in story_events_table:
             if event.name == "Defeating Cynthia":
                 story_events_table.remove(event)
                 story_events_table.append(event._replace(access_rule=can_defeat_cynthia))
                 break
-
 
         # add_item Roadblocks
         region_connections.connections.append(RegionConnectionData(
@@ -487,7 +561,8 @@ class Plugin(PluginProtocol):
 
     def create_items_main_only(self, item_pool: list["PokemonBWItem"]):
         from BaseClasses import LocationProgressType
-        from .rules import (route_13_rocks_enabled)
+        from .rules import (route_13_rocks_enabled, tm_requirement_enabled)
+        from .utils import TMS
 
         # TM94 Rock Smash
         if self.get_option("add_cave_connection", False) or route_13_rocks_enabled(self.world) or self.get_option("dreamyard_basement_rocks", False):
@@ -513,7 +588,11 @@ class Plugin(PluginProtocol):
             else:
                 item_pool.append(self.new_item("Maglev Pass", ItemClassification.progression))
 
-
+        if tm_requirement_enabled(self.world):
+            for item in item_pool:
+                if item.name in TMS:
+                    item.classification = ItemClassification.progression
+                    break
 
     def generate_early(self):
         from worlds.pokemon_bw.data.pokemon.movesets_tm_hm import table as moveset_table
@@ -551,12 +630,31 @@ class Plugin(PluginProtocol):
         self.world.starting_town = starting_town
         self.slot_data["starting_town"] = starting_town
 
-        cynthia_requirement: list[str] = self.get_option("cynthia_requirement", [], list, support_weighting=False)
-        self.slot_data["cynthia_requirement"] = cynthia_requirement
         requirement_counts = self.get_option("requirement_counts", {}, dict, support_weighting=False)
         self.slot_data["requirement_counts"] = requirement_counts
+
+        badge_gates_requirement: list[str] = self.get_option("badge_gates_requirement", [], list, support_weighting=False)
+        self.slot_data["badge_gates_requirement"] = badge_gates_requirement
+        self.world.badge_gates_gyms = requirement_counts.get("Badge Gates Gyms", 0) if "Gyms" in badge_gates_requirement else 0
+        self.world.badge_gates_badges = requirement_counts.get("Badge Gates Badges", 0) if "Badges" in badge_gates_requirement else 0
+        self.world.badge_gates_hms = requirement_counts.get("Badge Gates HMs", 0) if "HMs" in badge_gates_requirement else 0
+        self.world.badge_gates_tms = requirement_counts.get("Badge Gates TMs", 0) if "TMs" in badge_gates_requirement else 0
+        self.world.badge_gates_requirement = badge_gates_requirement
+
+        pokemon_league_requirement: list[str] = self.get_option("pokemon_league_requirement", [], list, support_weighting=False)
+        self.slot_data["pokemon_league_requirement"] = pokemon_league_requirement
+        self.world.pokemon_league_gyms = requirement_counts.get("Pokemon League Gyms", 0) if "Gyms" in pokemon_league_requirement else 0
+        self.world.pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 0) if "Badges" in pokemon_league_requirement else 0
+        self.world.pokemon_league_hms = requirement_counts.get("Pokemon League HMs", 0) if "HMs" in pokemon_league_requirement else 0
+        self.world.pokemon_league_tms = requirement_counts.get("Pokemon League TMs", 0) if "TMs" in pokemon_league_requirement else 0
+        self.world.pokemon_league_requirement = pokemon_league_requirement
+
+        cynthia_requirement: list[str] = self.get_option("cynthia_requirement", [], list, support_weighting=False)
+        self.slot_data["cynthia_requirement"] = cynthia_requirement
         self.world.cynthia_gyms = requirement_counts.get("Cynthia Gyms", 0) if "Gyms" in cynthia_requirement else 0
         self.world.cynthia_badges = requirement_counts.get("Cynthia Badges", 0) if "Badges" in cynthia_requirement else 0
+        self.world.cynthia_hms = requirement_counts.get("Cynthia HMs", 0) if "HMs" in cynthia_requirement else 0
+        self.world.cynthia_tms = requirement_counts.get("Cynthia TMs", 0) if "TMs" in cynthia_requirement else 0
         self.world.cynthia_requirement = cynthia_requirement
 
         dark_areas_list: list[str] = self.get_option("dark_areas", DEFAULT_DARK_AREAS, list, support_weighting=False).copy()        
@@ -628,9 +726,10 @@ class Plugin(PluginProtocol):
 
     def patch(self):
         import orjson
+        from worlds.pokemon_bw.data.version import version
         from worlds.pokemon_bw.patch.script_editing import disassemble, assemble, Line
         from .utils import DEFAULT_STARTING_TOWN, STARTING_HOUSES, EXTRA_EXITS, DARK_AREA_ZONES, set_warp_target
-        from worlds.pokemon_bw.data.version import version
+        from .script_edits import patch as requirement_scripts_patch
 
 
         # Version Check
@@ -675,6 +774,14 @@ class Plugin(PluginProtocol):
                 Line("command", ["FlagSet", 561]),
                 Line("command", ["FlagSet", 563]),
                 Line("command", ["WorkSetConst", 0x40E7, 1]),
+                Line("command", ["FlagSet", 136]),
+                Line("command", ["FlagSet", 137]),
+                Line("command", ["FlagSet", 138]),
+                Line("command", ["FlagSet", 139]),
+                Line("command", ["FlagSet", 140]),
+                Line("command", ["FlagSet", 141]),
+                Line("command", ["FlagSet", 142]),
+                Line("command", ["FlagSet", 143]),
             ]
             script_bytes_866[:] = assemble(script_file_866)
 
@@ -752,7 +859,6 @@ class Plugin(PluginProtocol):
             self.otpp_patch_array(narc_file, loaded_file)
 
 
-
         # Force Dowsing MCHN
         loaded_file = pkgutil.get_data(__name__, f"files/a057/865")
         narc_file = self.get_from_narc("a/0/5/7", 865)
@@ -769,6 +875,99 @@ class Plugin(PluginProtocol):
             script_bytes_865[:] = assemble(script_file_865)
 
 
+        # Badge Gates Requirement
+        for i in [388, 389, 390, 391, 392, 393, 394, 395]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
+            narc_file = self.get_from_narc("a/0/0/3", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+        for i in [712, 714, 716, 718, 720, 722, 724, 726]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
+            narc_file = self.get_from_narc("a/0/5/7", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+        for i in [356, 357, 358, 359, 360, 361, 362, 363]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a125/{i:03d}")
+            narc_file = self.get_from_narc("a/1/2/5", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+        badge_gates_requirement = self.slot_data.get("badge_gates_requirement", [])
+        requirement_counts = self.slot_data.get("requirement_counts", {})
+        badge_gates_badges = requirement_counts.get("Badge Gates Badges", 0)
+        badge_gates_gyms = requirement_counts.get("Badge Gates Gyms", 0)
+        badge_gates_hms = requirement_counts.get("Badge Gates HMs", 0)
+        badge_gates_tms = requirement_counts.get("Badge Gates TMs", 0)
+
+        if badge_gates_requirement != []:
+            for i in [712, 714, 716, 718, 720, 722, 724, 726]:
+                script_bytes_i = self.get_from_narc("a/0/5/7", i)
+                script_file_i = disassemble(script_bytes_i)
+                script_0_address = script_file_i.find_label(script_file_i.script_links[0]) + 1
+                while (line := script_file_i.lines[script_0_address].parts)[0] != "VMReturn":
+                    script_0_address += 1
+
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8020 and line[2] == 1:
+                        line[2] = 0
+
+                    if "Badges" in badge_gates_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 0:
+                            line[2] = badge_gates_badges
+
+                    if "Gyms" in badge_gates_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
+                            line[2] = badge_gates_gyms
+
+                    if "HMs" in badge_gates_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                            line[2] = badge_gates_hms
+
+                    if "TMs" in badge_gates_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                            line[2] = badge_gates_tms
+
+                script_bytes_i[:] = assemble(script_file_i)
+
+
+        # Pokemon League Requirement
+        for i in [141]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
+            narc_file = self.get_from_narc("a/0/0/3", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+        for i in [272, 292]:
+            loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
+            narc_file = self.get_from_narc("a/0/5/7", i)
+            self.otpp_patch_array(narc_file, loaded_file)
+        pokemon_league_requirement = self.slot_data.get("pokemon_league_requirement", [])
+        requirement_counts = self.slot_data.get("requirement_counts", {})
+        pokemon_league_badges = requirement_counts.get("Pokemon League Badges", 0)
+        pokemon_league_gyms = requirement_counts.get("Pokemon League Gyms", 0)
+        pokemon_league_hms = requirement_counts.get("Pokemon League HMs", 0)
+        pokemon_league_tms = requirement_counts.get("Pokemon League TMs", 0)
+
+        if badge_gates_requirement != []:
+            for i in [272, 292]:
+                script_bytes_i = self.get_from_narc("a/0/5/7", i)
+                script_file_i = disassemble(script_bytes_i)
+                script_8_address = script_file_i.find_label(script_file_i.script_links[8]) + 1
+                while (line := script_file_i.lines[script_8_address].parts)[0] != "VMReturn":
+                    script_8_address += 1
+
+                    if "Badges" in pokemon_league_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 0:
+                            line[2] = pokemon_league_badges
+
+                    if "Gyms" in pokemon_league_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
+                            line[2] = pokemon_league_gyms
+
+                    if "HMs" in pokemon_league_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                            line[2] = pokemon_league_hms
+
+                    if "TMs" in badge_gates_requirement:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                            line[2] = pokemon_league_tms
+
+                script_bytes_i[:] = assemble(script_file_i)
+
+
         # Cynthia Requirement
         loaded_file = pkgutil.get_data(__name__, f"files/a057/834")
         narc_file = self.get_from_narc("a/0/5/7", 834)
@@ -780,32 +979,36 @@ class Plugin(PluginProtocol):
         requirement_counts = self.slot_data.get("requirement_counts", {})
         cynthia_gyms = requirement_counts.get("Cynthia Gyms", 0)
         cynthia_badges = requirement_counts.get("Cynthia Badges", 0)
+        cynthia_hms = requirement_counts.get("Cynthia HMs", 0)
+        cynthia_tms = requirement_counts.get("Cynthia TMs", 0)
         is_cynthia_post_ghetsis = "Post-Ghetsis" in cynthia_requirement
 
         if cynthia_requirement != []:
             script_bytes_834 = self.get_from_narc("a/0/5/7", 834)
             script_file_834 = disassemble(script_bytes_834)
+            script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
+            while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
+                script_8_address += 1
 
-            if "Badges" in cynthia_requirement:
-                script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
-                while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
-                    script_8_address += 1
+                if is_cynthia_post_ghetsis:
                     if line[0] == "WorkCmpConst" and line[1] == 0x8020 and line[2] == 0:
+                        line[2] = 1
+
+                if "Badges" in cynthia_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 0:
                         line[2] = cynthia_badges
 
-            if "Gyms" in cynthia_requirement:
-                script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
-                while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
-                    script_8_address += 1
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8021 and line[2] == 0:
+                if "Gyms" in cynthia_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
                         line[2] = cynthia_gyms
 
-            if is_cynthia_post_ghetsis:
-                script_8_address = script_file_834.find_label(script_file_834.script_links[8]) + 1
-                while (line := script_file_834.lines[script_8_address].parts)[0] != "VMHalt":
-                    script_8_address += 1
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8023 and line[2] == 0:
-                        line[2] = 1
+                if "HMs" in cynthia_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                        line[2] = cynthia_hms
+
+                if "TMs" in cynthia_requirement:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                        line[2] = cynthia_tms
 
             script_bytes_834[:] = assemble(script_file_834)
 
@@ -1000,6 +1203,8 @@ class Plugin(PluginProtocol):
             for warps in (t_in_warp,) + EXTRA_EXITS.get(starting_town, ()):
                 set_warp_target(zones[t_in_zone], warps, n_out_zone, n_out_warp)
 
+
+        requirement_scripts_patch(self)
 
 
 

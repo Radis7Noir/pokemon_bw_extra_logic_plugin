@@ -2,7 +2,7 @@ from worlds.pokemon_bw import PokemonBWWorld
 from BaseClasses import CollectionState
 from worlds.pokemon_bw.data import ExtendedRule
 from worlds.pokemon_bw.data.locations.rules import (can_use_cut, can_use_surf, can_use_strength, dark_cave)
-from .utils import BADGES, GYMS
+from .utils import BADGES, GYMS, HMS, TMS
 
 
 def can_use_rock_smash(state, world):
@@ -61,12 +61,137 @@ def route_8_with_starting_season(old_rule: "ExtendedRule", state: CollectionStat
     return old_rule(state, world) or (world.starting_season != "Winter" and (world.options.season_control == "changeable" or
                                                                              (world.options.season_control == "randomized" and state.has(world.starting_season, world.player))))
 
+
+def tm_requirement_enabled(world: "PokemonBWWorld") -> bool:
+    if not "TMs" in world.badge_gates_requirement or not "TMs" in world.pokemon_league_requirement or not "TMs" in world.cynthia_requirement:
+        return False
+    return True
+
 def can_defeat_cynthia(state: CollectionState, world: "PokemonBWWorld") -> bool:
     if not state.has_from_list_unique(BADGES, world.player, world.cynthia_badges):
         return False
     if not state.has_from_list_unique(GYMS, world.player, world.cynthia_gyms):
         return False
+    if not state.has_from_list_unique(HMS, world.player, world.cynthia_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.cynthia_tms):
+        return False
     if "Post-Ghetsis" in world.cynthia_requirement and not state.has("[Event] Defeating Ghetsis", world.player):
+        return False
+    return True
+
+def badge_gate_1_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Trio Badge", world.player):
+        return False
+    return True
+
+def badge_gate_2_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Basic Badge", world.player):
+        return False
+    return True
+
+def badge_gate_3_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Insect Badge", world.player):
+        return False
+    return True
+
+def badge_gate_4_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Bolt Badge", world.player):
+        return False
+    return True
+
+def badge_gate_5_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Quake Badge", world.player):
+        return False
+    return True
+
+def badge_gate_6_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Jet Badge", world.player):
+        return False
+    return True
+
+def badge_gate_7_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Freeze Badge", world.player):
+        return False
+    return True
+
+def badge_gate_8_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.badge_gates_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.badge_gates_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.badge_gates_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.badge_gates_tms):    
+        return False
+    if not world.badge_gates_requirement and not state.has("Legend Badge", world.player):
+        return False
+    return True
+
+def pokemon_league_rule(state: CollectionState, world: "PokemonBWWorld") -> bool:
+    if not state.has_from_list_unique(BADGES, world.player, world.pokemon_league_badges):
+        return False
+    if not state.has_from_list_unique(GYMS, world.player, world.pokemon_league_gyms):
+        return False
+    if not state.has_from_list_unique(HMS, world.player, world.pokemon_league_hms):
+        return False
+    if not state.has_from_list_unique(TMS, world.player, world.pokemon_league_tms):    
         return False
     return True
 
