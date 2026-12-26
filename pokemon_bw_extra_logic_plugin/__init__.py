@@ -787,7 +787,7 @@ class Plugin(PluginProtocol):
             script_bytes_866[:] = assemble(script_file_866)
 
             # Required
-            for i in [21, 163, 271, 280, 283, 349, 353, 356, 385, 428, 429, 435]:
+            for i in [21, 163, 271, 280, 283, 314, 349, 353, 356, 385, 428, 429, 435]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
                 narc_file = self.get_from_narc("a/0/0/3", i)
                 self.otpp_patch_array(narc_file, loaded_file)
@@ -801,7 +801,7 @@ class Plugin(PluginProtocol):
                 self.otpp_patch_array(narc_file, loaded_file)
 
 
-            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864]:
+            for i in [12, 32, 124, 214, 310, 510, 634, 642, 648, 652, 706, 780, 792, 794, 864, 868]:
                 loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
                 narc_file = self.get_from_narc("a/0/5/7", i)
                 self.otpp_patch_array(narc_file, loaded_file)
@@ -912,15 +912,15 @@ class Plugin(PluginProtocol):
                             line[2] = badge_gates_badges
 
                     if "Gyms" in badge_gates_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8012 and line[2] == 0:
                             line[2] = badge_gates_gyms
 
                     if "HMs" in badge_gates_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8014 and line[2] == 0:
                             line[2] = badge_gates_hms
 
                     if "TMs" in badge_gates_requirement:
-                        if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                        if line[0] == "WorkCmpConst" and line[1] == 0x8016 and line[2] == 0:
                             line[2] = badge_gates_tms
 
                 script_bytes_i[:] = assemble(script_file_i)
@@ -953,15 +953,15 @@ class Plugin(PluginProtocol):
                     line[2] = pokemon_league_badges
 
                 if "Gyms" in pokemon_league_requirement:
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8012 and line[2] == 0:
                         line[2] = pokemon_league_gyms
 
                 if "HMs" in pokemon_league_requirement:
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8014 and line[2] == 0:
                         line[2] = pokemon_league_hms
 
                 if "TMs" in pokemon_league_requirement:
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8016 and line[2] == 0:
                         line[2] = pokemon_league_tms
 
             script_bytes_i[:] = assemble(script_file_i)
@@ -998,15 +998,15 @@ class Plugin(PluginProtocol):
                         line[2] = cynthia_badges
 
                 if "Gyms" in cynthia_requirement:
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8022 and line[2] == 0:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8012 and line[2] == 0:
                         line[2] = cynthia_gyms
 
                 if "HMs" in cynthia_requirement:
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8024 and line[2] == 0:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8014 and line[2] == 0:
                         line[2] = cynthia_hms
 
                 if "TMs" in cynthia_requirement:
-                    if line[0] == "WorkCmpConst" and line[1] == 0x8026 and line[2] == 0:
+                    if line[0] == "WorkCmpConst" and line[1] == 0x8016 and line[2] == 0:
                         line[2] = cynthia_tms
 
             script_bytes_834[:] = assemble(script_file_834)

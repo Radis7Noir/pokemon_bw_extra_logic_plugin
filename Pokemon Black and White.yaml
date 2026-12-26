@@ -1219,13 +1219,19 @@ Pokemon Black and White:
 
   start_inventory:
     # Start with the specified amount of these items. Example: {Bomb: 1, Arrow: 3}
-    {}
+    Escape Rope: 20
+    Full Restore: 100
+    Max Elixir: 100
+    Rare Candy: 995
+    Master Ball: 995
+    Max Repel: 995
 
   start_inventory_from_pool:
     # Start with the specified amount of these items and don't place them in the world. Example: {Bomb: 1, Arrow: 3}
     # 
     # The game decides what the replacement items will be.
-    {}
+    Bicycle: 1
+    HM02 Fly: 1
 
   start_hints:
     # Start with these item's locations prefilled into the ``!hint`` command.
@@ -1237,7 +1243,33 @@ Pokemon Black and White:
 
   exclude_locations:
     # Prevent these locations from having an important item.
-    []
+    - "Abyssal Ruins items"
+    - "Show-a-pokémon locations"
+    - "Ranger and breeder rewards"
+    - "Post-Ghetsis locations"
+    # Victory Road Above Boulder
+    - "Victory Road 1F - Western cavern hidden item #1"
+    - "Victory Road 1F - Western cavern hidden item #2"
+    - "Victory Road 3F - Western cavern item"
+    - "Victory Road 4F - Eastern cavern hidden item #1"
+    - "Victory Road 4F - Eastern cavern hidden item #2"
+    - "Victory Road 4F - Western cavern hidden item"
+    - "Victory Road 4F - Western cavern item"
+    - "Victory Road Outside - Item #2"
+    - "Victory Road Outside - Item #3"
+    - "Victory Road Outside - Item #4"
+    - "Victory Road Outside - Item #6"
+    # N's Castle
+    - "N's Castle - 2F right room item"
+    - "N's Castle - 3F center room item"
+    - "N's Castle - 4F center room item"
+    - "N's Castle - Item from grunt in 3F left room"
+    - "N's Castle - N's room item"
+    # Misc.
+    - "Icirrus City - Item from Pokémon Fan Club chairman for gaining 25 levels"
+    - "Icirrus City - Item from Pokémon Fan Club chairman for gaining 50 levels"
+    - "Marvelous Bridge - Patrat shuffle reward"
+    - "Village Bridge - Item from baker Chris"
 
   priority_locations:
     # Prevent these locations from having an unimportant item.
