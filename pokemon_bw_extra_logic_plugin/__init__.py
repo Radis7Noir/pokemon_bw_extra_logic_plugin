@@ -602,8 +602,8 @@ class Plugin(PluginProtocol):
 
 
         # Version Check
-        if not (0, 4, 10) <= version < (0, 5, 0):
-            raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.10. Please update or delete the plugin apworld in the custom_worlds folder.")
+        if not (0, 4, 12) <= version < (0, 5, 0):
+            raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.12. Please update or delete the plugin apworld in the custom_worlds folder.")
 
 
         self.world.rock_smash_species = set(name for name, data in moveset_table.items() if "TM94" in data.tm_hm_moves)
@@ -734,8 +734,8 @@ class Plugin(PluginProtocol):
 
 
         # Version Check
-        if not (0, 4, 10) <= version < (0, 5, 0):
-            raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.10. Please update or delete the plugin apworld in the custom_worlds folder.")
+        if not (0, 4, 12) <= version < (0, 5, 0):
+            raise Exception("Version mismatch detected. The installed Extra Logic plugin is only compatible with v0.4.x of the main BW apworld, starting with v0.4.12. Please update or delete the plugin apworld in the custom_worlds folder.")
 
 
         # QoL Plugin Compatibility
@@ -775,14 +775,6 @@ class Plugin(PluginProtocol):
                 Line("command", ["FlagSet", 561]),
                 Line("command", ["FlagSet", 563]),
                 Line("command", ["WorkSetConst", 0x40E7, 1]),
-                Line("command", ["FlagSet", 136]),
-                Line("command", ["FlagSet", 137]),
-                Line("command", ["FlagSet", 138]),
-                Line("command", ["FlagSet", 139]),
-                Line("command", ["FlagSet", 140]),
-                Line("command", ["FlagSet", 141]),
-                Line("command", ["FlagSet", 142]),
-                Line("command", ["FlagSet", 143]),
             ]
             script_bytes_866[:] = assemble(script_file_866)
 
@@ -850,7 +842,7 @@ class Plugin(PluginProtocol):
 
 
          # Always On
-        for i in [674]:
+        for i in [674, 875]:
             loaded_file = pkgutil.get_data(__name__, f"files/a057/{i:03d}")
             narc_file = self.get_from_narc("a/0/5/7", i)
             self.otpp_patch_array(narc_file, loaded_file)
@@ -1143,36 +1135,22 @@ class Plugin(PluginProtocol):
         if route_13_rocks:
             r13_rocks = patch_data["Route 13 - Rock Smash Encounter"]
 
-        script_bytes_873 = self.get_from_narc("a/0/5/7", 873)
-        script_file_873 = disassemble(script_bytes_873)
-        new_lines = [
-            Line("label", ["scr13"]),
-            Line("command", ["WorkCmpConst", 0x8000, 1]),
-            Line("command", ["VMJumpIf", 1, "lbl_r13_rocks"]),
-            Line("command", ["WorkCmpConst", 0x8000, 2]),
-            Line("command", ["VMJumpIf", 1, "lbl_well_rocks"]),
-            Line("command", ["WorkCmpConst", 0x8000, 3]),
-            Line("command", ["VMJumpIf", 1, "lbl_chall_rocks"]),
-            Line("command", ["WorkSetConst", 0x8012, well_rocks]),
-            Line("command", ["WorkSetConst", 0x8013, 15]),
-            Line("command", ["VMJump", "lbl_no_rocks"]),
-            Line("label", ["lbl_r13_rocks"]),
-            Line("command", ["WorkSetConst", 0x8012, r13_rocks]),
-            Line("command", ["WorkSetConst", 0x8013, 15]),
-            Line("command", ["VMJump", "lbl_no_rocks"]),
-            Line("label", ["lbl_well_rocks"]),
-            Line("command", ["WorkSetConst", 0x8012, dyard_rocks]),
-            Line("command", ["WorkSetConst", 0x8013, 15]),
-            Line("command", ["VMJump", "lbl_no_rocks"]),
-            Line("label", ["lbl_chall_rocks"]),
-            Line("command", ["WorkSetConst", 0x8012, chall_rocks]),
-            Line("command", ["WorkSetConst", 0x8013, 15]),
-            Line("label", ["lbl_no_rocks"]),
-            Line("command", ["VMReturn", ]),
-        ]
-        script_file_873.script_links[13] = "scr13"
-        script_file_873.lines.extend(new_lines)
-        script_bytes_873[:] = assemble(script_file_873)
+        script_bytes_875 = self.get_from_narc("a/0/5/7", 875)
+        script_file_875 = disassemble(script_bytes_875)
+        script_4_address = script_file_875.find_label(script_file_875.script_links[4]) + 1
+        while (line := script_file_875.lines[script_4_address].parts)[0] != "VMReturn":
+            script_4_address += 1
+
+            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 524:
+                line[2] = well_rocks
+            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 525:
+                line[2] = chall_rocks
+            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 557:
+                line[2] = dyard_rocks
+            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 558:
+                line[2] = r13_rocks
+
+        script_bytes_875[:] = assemble(script_file_875)
 
 
         # Starting Town
@@ -1202,8 +1180,6 @@ class Plugin(PluginProtocol):
             for warps in (t_in_warp,) + EXTRA_EXITS.get(starting_town, ()):
                 set_warp_target(zones[t_in_zone], warps, n_out_zone, n_out_warp)
 
-
-        requirement_scripts_patch(self)
 
 
 

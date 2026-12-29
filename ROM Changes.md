@@ -3,6 +3,7 @@
 ## ROM Changes
 
 ### General
+- A Go Home option in the AP menu allows the player to instantly warp back in the Player's House
 - The game starts with the Pokédex unlocked
 - The roamers are changed to static encounters due to a bug with dark areas
   - Reload the Route 7 map after the cutscene with Tornadus/Thundurus to make them appear on the map
@@ -10,6 +11,7 @@
 - Roadblock NPCs before Nimbasa City now block from both sides
 - The Elite 4 can be skipped with the Team Plasma Grunt NPC in the League Center now appearing as soon as the Elite 4 can be challenged
 - The Mom call on Route 7 is skipped
+- The Pokémon League common shop has access to more shops
 
 ### Nuvema Town to Striaton City
 - Mom gives the Map Town and the Running Shoes with the X-Transceiver

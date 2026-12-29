@@ -1162,12 +1162,13 @@ Pokemon Black and White:
     ###################
     qol:
       # Sets some quality of life options. Most of these cannot be changed in game,
-      # but they can be changed later by adding them to the host.yaml file.
+      # but they can be activated later by adding them to the host.yaml file.
       # Requires the QoL plugin. The host does not need to install the QoL plugin.
       #
       # auto_run: false/true - Sets the default player movement. If enabled, holding B makes the player walk.
       # battle_scene: 'off'/'on' - Sets whether move animations are played in battle.
-      # battle_style: switch/set - Sets whether you are asked to switch between trainer Pokémon?
+      # battle_style: switch/set - Sets whether you are asked to switch between trainer Pokémon.
+      # better_marts: false/true - Sets whether the common shops offer more items. The Pokémon League Center always has the `better_marts` selection.
       # bike_everywhere: false/true - If enabled, the player can ride the Bicycle everywhere.
       # blind_trainers: false/true - Sets whether trainers will see you without talking to them directly.
       # fast_hatch: false/true - Sets whether eggs take a single cycle to hatch.
@@ -1176,7 +1177,7 @@ Pokemon Black and White:
       # guaranteed_fishing: false/true - Sets whether fishing always succeeds. Also makes the reeling time window infinite.
       # gym_warps: false/true - Adds warp pads to every gym to skip the puzzles.
       # hm_use: vanilla/fast - Sets whether field moves trigger a dialog prompt and a cut-in.
-      # instant_text: false/true - Sets whether the game text should appear instantly. Bind an autofire key to A/B in BizHawk for a turbo A/B effect.
+      # instant_text: false/true - Sets whether the game text should appear instantly. Bind a turbo key to A/B in BizHawk for a turbo A/B effect.
       # pokemon_entrance_animations: - Sets what animations will be played at the beginning of a battle.
       #    vanilla: Show all animations
       #    disable_on_switch: The ball throw animation when the player and trainers switch Pokémon is disabled.
@@ -1190,6 +1191,7 @@ Pokemon Black and White:
       auto_run: false
       battle_scene: 'on'
       battle_style: switch
+      better_marts: false
       bike_everywhere: false
       blind_trainers: false
       fast_hatch: false
@@ -1219,19 +1221,13 @@ Pokemon Black and White:
 
   start_inventory:
     # Start with the specified amount of these items. Example: {Bomb: 1, Arrow: 3}
-    Escape Rope: 20
-    Full Restore: 100
-    Max Elixir: 100
-    Rare Candy: 995
-    Master Ball: 995
-    Max Repel: 995
+    {}
 
   start_inventory_from_pool:
     # Start with the specified amount of these items and don't place them in the world. Example: {Bomb: 1, Arrow: 3}
     # 
     # The game decides what the replacement items will be.
-    Bicycle: 1
-    HM02 Fly: 1
+    {}
 
   start_hints:
     # Start with these item's locations prefilled into the ``!hint`` command.
@@ -1243,33 +1239,7 @@ Pokemon Black and White:
 
   exclude_locations:
     # Prevent these locations from having an important item.
-    - "Abyssal Ruins items"
-    - "Show-a-pokémon locations"
-    - "Ranger and breeder rewards"
-    - "Post-Ghetsis locations"
-    # Victory Road Above Boulder
-    - "Victory Road 1F - Western cavern hidden item #1"
-    - "Victory Road 1F - Western cavern hidden item #2"
-    - "Victory Road 3F - Western cavern item"
-    - "Victory Road 4F - Eastern cavern hidden item #1"
-    - "Victory Road 4F - Eastern cavern hidden item #2"
-    - "Victory Road 4F - Western cavern hidden item"
-    - "Victory Road 4F - Western cavern item"
-    - "Victory Road Outside - Item #2"
-    - "Victory Road Outside - Item #3"
-    - "Victory Road Outside - Item #4"
-    - "Victory Road Outside - Item #6"
-    # N's Castle
-    - "N's Castle - 2F right room item"
-    - "N's Castle - 3F center room item"
-    - "N's Castle - 4F center room item"
-    - "N's Castle - Item from grunt in 3F left room"
-    - "N's Castle - N's room item"
-    # Misc.
-    - "Icirrus City - Item from Pokémon Fan Club chairman for gaining 25 levels"
-    - "Icirrus City - Item from Pokémon Fan Club chairman for gaining 50 levels"
-    - "Marvelous Bridge - Patrat shuffle reward"
-    - "Village Bridge - Item from baker Chris"
+    []
 
   priority_locations:
     # Prevent these locations from having an unimportant item.
