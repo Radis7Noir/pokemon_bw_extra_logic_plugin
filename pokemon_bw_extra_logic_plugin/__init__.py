@@ -730,7 +730,6 @@ class Plugin(PluginProtocol):
         from worlds.pokemon_bw.data.version import version
         from worlds.pokemon_bw.patch.script_editing import disassemble, assemble, Line
         from .utils import DEFAULT_STARTING_TOWN, STARTING_HOUSES, EXTRA_EXITS, DARK_AREA_ZONES, set_warp_target
-        from .script_edits import patch as requirement_scripts_patch
 
 
         # Version Check
@@ -919,7 +918,7 @@ class Plugin(PluginProtocol):
 
 
         # Pokemon League Requirement
-        for i in [141]:
+        for i in [141, 151]:
             loaded_file = pkgutil.get_data(__name__, f"files/a003/{i:03d}")
             narc_file = self.get_from_narc("a/0/0/3", i)
             self.otpp_patch_array(narc_file, loaded_file)
