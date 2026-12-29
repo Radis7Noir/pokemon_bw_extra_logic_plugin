@@ -2,6 +2,7 @@
 import pkgutil
 from typing import TYPE_CHECKING
 from zipfile import ZipFile
+from Options import OptionError
 if __name__ == '__main__':
     from data.api import PluginProtocol
 else:
@@ -19,6 +20,16 @@ try:
 except ImportError:
     DEV = False
 
+def resolve_bool(value: bool | int | str) -> bool:
+    if isinstance(value, str):
+        value = value.strip().casefold()  # remove whitespace and make all letters lowercase
+        if value == "true":
+            return True
+        elif value == "false":
+            return False
+        else:
+            raise OptionError(f"Unsupported value for a toggle option: {value}")
+    return bool(value)
 
 class Plugin(PluginProtocol):
 
@@ -559,42 +570,6 @@ class Plugin(PluginProtocol):
 
 
 
-    def create_items_main_only(self, item_pool: list["PokemonBWItem"]):
-        from BaseClasses import LocationProgressType
-        from .rules import (route_13_rocks_enabled, tm_requirement_enabled)
-        from .utils import TMS
-
-        # TM94 Rock Smash
-        if self.get_option("add_cave_connection", False) or route_13_rocks_enabled(self.world) or self.get_option("dreamyard_basement_rocks", False):
-            for item in item_pool:
-                if item.name == "TM94 Rock Smash":
-                    item.classification = ItemClassification.progression
-
-        # Add S.S. Ticket
-        if self.get_option("add_ss_ticket", False):
-            for item in item_pool:
-                if item.name == "S.S. Ticket":
-                    item.classification = ItemClassification.progression
-                    break
-            else:
-                item_pool.append(self.new_item("S.S. Ticket", ItemClassification.progression))
-
-        # Add Pass
-        if self.get_option("add_pass", False):
-            for item in item_pool:
-                if item.name == "Maglev Pass":
-                    item.classification = ItemClassification.progression
-                    break
-            else:
-                item_pool.append(self.new_item("Maglev Pass", ItemClassification.progression))
-
-        if tm_requirement_enabled(self.world):
-            for item in item_pool:
-                if item.name in TMS:
-                    item.classification = ItemClassification.progression
-
-
-
     def generate_early(self):
         from worlds.pokemon_bw.data.pokemon.movesets_tm_hm import table as moveset_table
         from .utils import TOWN_LIST, DEFAULT_STARTING_TOWN, ALL_DARK_AREAS, DEFAULT_DARK_AREAS
@@ -608,17 +583,17 @@ class Plugin(PluginProtocol):
 
         self.world.rock_smash_species = set(name for name, data in moveset_table.items() if "TM94" in data.tm_hm_moves)
 
-        self.world.hm_badge_requirement = self.get_option("hm_badge_requirement", False)
+        self.world.hm_badge_requirement = resolve_bool(self.get_option("hm_badge_requirement", False))
         self.slot_data["hm_badge_requirement"] = self.world.hm_badge_requirement
 
-        self.world.hm_without_teaching = self.get_option("hm_without_teaching", False)
+        self.world.hm_without_teaching = resolve_bool(self.get_option("hm_without_teaching", False))
         self.slot_data["hm_without_teaching"] = self.world.hm_without_teaching
 
-        self.world.force_dowsing_mchn = self.get_option("force_dowsing_mchn", False)
+        self.world.force_dowsing_mchn = resolve_bool(self.get_option("force_dowsing_mchn", False))
         self.slot_data["force_dowsing_mchn"] = self.world.force_dowsing_mchn
 
         blacklist: list[str] = self.get_option("starting_town_blacklist", [], list, support_weighting=False)
-        if self.get_option("randomize_starting_town", False):
+        if resolve_bool(self.get_option("randomize_starting_town", False)):
             pool = [t for t in TOWN_LIST if t not in blacklist]
             # Starting in Undella or Lacunosa potentially puts Cynthia in sphere one so we exclude these two if goal = cynthia
             if self.world.options.goal.current_key == "cynthia":
@@ -668,25 +643,25 @@ class Plugin(PluginProtocol):
         self.world.dark_areas = dark_areas_list
         self.slot_data["dark_areas"] = dark_areas_list
 
-        self.world.add_ss_ticket = self.get_option("add_ss_ticket", False)
+        self.world.add_ss_ticket = resolve_bool(self.get_option("add_ss_ticket", False))
         self.slot_data["add_ss_ticket"] = self.world.add_ss_ticket
 
-        self.world.add_pass = self.get_option("add_pass", False)
+        self.world.add_pass = resolve_bool(self.get_option("add_pass", False))
         self.slot_data["add_pass"] = self.world.add_pass
 
-        self.world.add_cave_connection = self.get_option("add_cave_connection", False)
+        self.world.add_cave_connection = resolve_bool(self.get_option("add_cave_connection", False))
         self.slot_data["add_cave_connection"] = self.world.add_cave_connection
 
-        self.world.dragonspiral_tower_extra_boulder = self.get_option("dragonspiral_tower_extra_boulder", False)
+        self.world.dragonspiral_tower_extra_boulder = resolve_bool(self.get_option("dragonspiral_tower_extra_boulder", False))
         self.slot_data["dragonspiral_tower_extra_boulder"] = self.world.dragonspiral_tower_extra_boulder
 
         self.world.dreamyard_boulder = self.get_option("dreamyard_boulder", "south")
         self.slot_data["dreamyard_boulder"] = self.world.dreamyard_boulder
 
-        self.world.dreamyard_basement_rocks = self.get_option("dreamyard_basement_rocks", False)
+        self.world.dreamyard_basement_rocks = resolve_bool(self.get_option("dreamyard_basement_rocks", False))
         self.slot_data["dreamyard_basement_rocks"] = self.world.dreamyard_basement_rocks
 
-        self.world.giant_chasm_cut_trees = self.get_option("giant_chasm_cut_trees", False)
+        self.world.giant_chasm_cut_trees = resolve_bool(self.get_option("giant_chasm_cut_trees", False))
         self.slot_data["giant_chasm_cut_trees"] = self.world.giant_chasm_cut_trees
 
         self.world.pinwheel_forest_access = self.get_option("pinwheel_forest_access", "loot_sack_or_lenora")
@@ -700,13 +675,49 @@ class Plugin(PluginProtocol):
 
 
 
+    def create_items_main_only(self, item_pool: list["PokemonBWItem"]):
+        from BaseClasses import LocationProgressType
+        from .rules import (route_13_rocks_enabled, tm_requirement_enabled)
+        from .utils import TMS
+
+        # TM94 Rock Smash
+        if self.world.add_cave_connection or route_13_rocks_enabled(self.world) or self.world.dreamyard_basement_rocks:
+            for item in item_pool:
+                if item.name == "TM94 Rock Smash":
+                    item.classification = ItemClassification.progression
+
+        # Add S.S. Ticket
+        if self.world.add_ss_ticket:
+            for item in item_pool:
+                if item.name == "S.S. Ticket":
+                    item.classification = ItemClassification.progression
+                    break
+            else:
+                item_pool.append(self.new_item("S.S. Ticket", ItemClassification.progression))
+
+        # Add Pass
+        if self.world.add_pass:
+            for item in item_pool:
+                if item.name == "Maglev Pass":
+                    item.classification = ItemClassification.progression
+                    break
+            else:
+                item_pool.append(self.new_item("Maglev Pass", ItemClassification.progression))
+
+        if tm_requirement_enabled(self.world):
+            for item in item_pool:
+                if item.name in TMS:
+                    item.classification = ItemClassification.progression
+
+
+
     def write_patch(self, opened_zipfile: ZipFile):
         import orjson
 
         rock_smash_cave = {}
         rock_smash_r13 = {}
         rock_smash_dreamyard = {}
-        if self.get_option("add_cave_connection", False):
+        if self.world.add_cave_connection:
             rock_smash_cave = {
                 "Wellspring Cave 1F - Rock Smash Encounter": self.world.static_encounter["Wellspring Cave 1F - Rock Smash Encounter"].species_id[0], 
                 "Challenger's Cave B1F - Rock Smash Encounter": self.world.static_encounter["Challenger's Cave B1F - Rock Smash Encounter"].species_id[0],
@@ -715,7 +726,7 @@ class Plugin(PluginProtocol):
             rock_smash_r13 = {
                 "Route 13 - Rock Smash Encounter": self.world.static_encounter["Route 13 - Rock Smash Encounter"].species_id[0],
             }
-        if self.get_option("dreamyard_basement_rocks", False):
+        if self.world.dreamyard_basement_rocks:
             rock_smash_dreamyard = {
                 "Dreamyard Basement - Rock Smash Encounter": self.world.static_encounter["Dreamyard Basement - Rock Smash Encounter"].species_id[0],
             }
