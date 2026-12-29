@@ -1142,11 +1142,11 @@ class Plugin(PluginProtocol):
 
             if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 524:
                 line[2] = well_rocks
-            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 525:
+            elif line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 525:
                 line[2] = chall_rocks
-            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 557:
+            elif line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 557:
                 line[2] = dyard_rocks
-            if line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 558:
+            elif line[0] == "WorkSetConst" and line[1] == 0x8012 and line[2] == 558:
                 line[2] = r13_rocks
 
         script_bytes_875[:] = assemble(script_file_875)
