@@ -26,10 +26,25 @@ The host MUST have the plugin installed before generating to ensure the logic of
       randomize_starting_town: false
       starting_town_blacklist: []
       force_dowsing_mchn: false
-      cynthia_requirement: []
+      badge_gates_requirement:
+        []
+      pokemon_league_requirement:
+        ['Badges']
+      cynthia_requirement:
+        []
       requirement_counts:
+        Badge Gates Badges: 0
+        Badge Gates Gyms: 0
+        Badge Gates HMs: 0
+        Badge Gates TMs: 0
+        Pokemon League Badges: 8
+        Pokemon League Gyms: 0
+        Pokemon League HMs: 0
+        Pokemon League TMs: 0
         Cynthia Badges: 0
         Cynthia Gyms: 0
+        Cynthia HMs: 0
+        Cynthia TMs: 0
       dark_areas: ["Wellspring Cave B1F", "Mistralton Cave", "Challengers Cave"]
       add_cave_connection: false
       add_pass: false
